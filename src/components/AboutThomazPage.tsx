@@ -103,16 +103,15 @@ const AboutThomazPage = () => {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-              className="relative mx-auto w-32 h-32 md:w-40 md:h-40"
+              className="relative mx-auto w-32 h-32 md:w-40 md:h-40 rounded-full"
+              style={{ clipPath: theme === 'dark' ? 'none' : 'circle(50%)' }}
             >
-              <div className="w-full h-full rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 p-1">
-                <div className={`w-full h-full rounded-full overflow-hidden ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
-                  <img
-                    src="/thomaz.jpeg"
-                    alt="Hein Thura Wynn (Thomaz)"
-                    className="w-full h-full object-cover rounded-full"
-                  />
-                </div>
+              <div className="w-full h-full rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 p-1 [clip-path:circle(50%)]">
+                <img
+                  src="/thomaz.jpeg"
+                  alt="Hein Thura Wynn (Thomaz)"
+                  className="block w-full h-full object-cover rounded-full"
+                />
               </div>
 
               {/* Dark Mode Glow Effects */}
