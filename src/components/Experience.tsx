@@ -94,8 +94,8 @@ const Experience: React.FC = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            Work <span className="gradient-text">Experience</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-cream mb-4">
+            Work <span className="heading-accent">Experience</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
             {yearsOfExperience}+ years of professional experience in software development and quality assurance
@@ -104,7 +104,7 @@ const Experience: React.FC = () => {
 
         <div className="relative">
           {/* Timeline Line */}
-          <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-primary-400 to-accent-400"></div>
+          <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-aqua to-peach"></div>
 
           <div className="space-y-12">
             {experiences.map((exp, index) => (
@@ -119,7 +119,7 @@ const Experience: React.FC = () => {
                 }`}
               >
                 {/* Timeline Dot */}
-                <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-gradient-to-r from-primary-500 to-accent-500 rounded-full border-4 border-white dark:border-gray-800 z-10"></div>
+                <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-gradient-to-r from-aqua to-peach rounded-full border-4 border-cream dark:border-gray-800 z-10"></div>
 
                 {/* Content */}
                 <div className={`w-full md:w-5/12 ml-12 md:ml-0 ${
@@ -140,7 +140,7 @@ const Experience: React.FC = () => {
                       </div>
                     </div>
 
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-cream mb-2">
                       {exp.title}
                     </h3>
 

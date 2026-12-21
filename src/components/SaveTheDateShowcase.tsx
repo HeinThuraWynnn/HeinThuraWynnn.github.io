@@ -52,7 +52,7 @@ const SaveTheDateShowcase: React.FC = () => {
         {/* Section Index Marker */}
         <div className="flex items-center justify-between mb-6 sm:mb-8">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs sm:text-sm font-semibold tracking-wider text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/70 px-3 py-1 rounded-md border border-rose-200 dark:border-rose-800">
+            <span className="font-mono text-xs sm:text-sm font-semibold tracking-wider text-neutral-700 dark:text-neutral-300 bg-neutral-50 dark:bg-neutral-950/70 px-3 py-1 rounded-md border border-neutral-200 dark:border-neutral-800">
               02 — PRODUCT ENGINEERING SHOWCASE
             </span>
             <span className="text-xs sm:text-sm text-muted-foreground font-medium hidden sm:inline">
@@ -63,7 +63,7 @@ const SaveTheDateShowcase: React.FC = () => {
             href="https://savethedate.wynnsolutionsmyanmar.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-rose-600 dark:text-rose-400 hover:underline group whitespace-nowrap flex-shrink-0"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-neutral-700 dark:text-peach hover:underline group whitespace-nowrap flex-shrink-0"
           >
             <span>Visit Platform</span>
             <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -71,20 +71,20 @@ const SaveTheDateShowcase: React.FC = () => {
         </div>
 
         {/* Warm Atelier Cinematic Container */}
-        <div className="cinematic-container relative bg-gradient-to-b from-stone-50 via-white to-amber-50/30 dark:from-[#100E14] dark:via-[#0D0B12] dark:to-[#0A090E] p-6 sm:p-10 md:p-12 lg:p-16 shadow-xl dark:shadow-2xl overflow-hidden border border-stone-200/80 dark:border-stone-800/80">
+        <div className="cinematic-container relative bg-gradient-to-b from-stone-50 via-cream to-neutral-50/30 dark:from-[#343434] dark:via-[#292929] dark:to-[#101010] p-6 sm:p-10 md:p-12 lg:p-16 shadow-xl dark:shadow-2xl overflow-hidden border border-stone-200/80 dark:border-stone-800/80">
           
           {/* Subtle Warm Atmosphere (Champagne & Soft Rose Fluently Blobs) */}
           <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-            <div className="gradient-blob gradient-blob-a bg-gradient-to-r from-rose-500/15 via-amber-500/15 to-transparent" />
-            <div className="gradient-blob gradient-blob-b bg-gradient-to-r from-amber-500/10 via-rose-400/10 to-transparent" />
-            <div className="absolute bottom-0 left-0 w-[450px] h-[300px] bg-amber-500/5 rounded-full blur-3xl" />
+            <div className="gradient-blob gradient-blob-a bg-gradient-to-r from-champagne/15 via-aqua/15 to-transparent" />
+            <div className="gradient-blob gradient-blob-b bg-gradient-to-r from-champagne/10 via-aqua/10 to-transparent" />
+            <div className="absolute bottom-0 left-0 w-[450px] h-[300px] bg-neutral-500/5 rounded-full blur-3xl" />
           </div>
 
           {/* Centered Editorial Header (Always 100% visible) */}
           <div className="max-w-3xl mx-auto text-center space-y-5">
             
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-rose-500/10 border border-rose-500/25 text-rose-700 dark:text-rose-300 shadow-sm hover:scale-105 transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]">
-              <Sparkles className="w-3.5 h-3.5 text-rose-500" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-neutral-500/10 border border-neutral-500/25 text-neutral-700 dark:text-neutral-300 shadow-sm hover:scale-105 transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]">
+              <Sparkles className="w-3.5 h-3.5 text-muted-foreground" />
               <span>HAUTE COUTURE DIGITAL ATELIER</span>
             </div>
 
@@ -101,7 +101,7 @@ const SaveTheDateShowcase: React.FC = () => {
                 href="https://savethedate.wynnsolutionsmyanmar.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-gradient-to-r from-rose-600 via-amber-600 to-rose-700 text-white shadow-lg hover:shadow-rose-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 inline-flex items-center justify-center gap-2 group cursor-pointer"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-gradient-to-r from-champagne to-mist text-neutral-900 shadow-lg hover:shadow-neutral-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 inline-flex items-center justify-center gap-2 group cursor-pointer"
               >
                 <span className="block h-[20px] overflow-hidden leading-[20px]">
                   <span className="block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[20px]">
@@ -118,7 +118,7 @@ const SaveTheDateShowcase: React.FC = () => {
                 href="https://savethedate.wynnsolutionsmyanmar.com/demo-invitation"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-foreground hover:bg-stone-50 dark:hover:bg-stone-800/80 hover:scale-[1.02] transition-all duration-300 inline-flex items-center justify-center gap-2 group cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-cream dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-foreground hover:bg-stone-50 dark:hover:bg-stone-800/80 hover:scale-[1.02] transition-all duration-300 inline-flex items-center justify-center gap-2 group cursor-pointer"
               >
                 <span className="block h-[20px] overflow-hidden leading-[20px]">
                   <span className="block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[20px]">
@@ -131,7 +131,7 @@ const SaveTheDateShowcase: React.FC = () => {
               </a>
 
               <div className="w-full sm:w-auto flex items-center justify-center gap-2 text-xs text-muted-foreground font-medium px-3.5 py-3 rounded-lg bg-stone-100/90 dark:bg-stone-900/80 border border-stone-200/80 dark:border-stone-800/80">
-                <span className="w-2 h-2 rounded-full bg-rose-500"></span>
+                <span className="w-2 h-2 rounded-full bg-peach ring-1 ring-neutral-800/15"></span>
                 <span>Role: Product Owner (PO)</span>
               </div>
             </div>
@@ -144,15 +144,15 @@ const SaveTheDateShowcase: React.FC = () => {
             <div className="browser-window max-w-5xl mx-auto relative group">
               <div className="px-4 py-3 bg-stone-100 dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
                 <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 rounded-full bg-rose-400" />
-                  <div className="w-3 h-3 rounded-full bg-amber-400" />
-                  <div className="w-3 h-3 rounded-full bg-emerald-400" />
+                  <div className="w-3 h-3 rounded-full bg-peach" />
+                  <div className="w-3 h-3 rounded-full bg-cream" />
+                  <div className="w-3 h-3 rounded-full bg-aqua" />
                 </div>
-                <div className="text-xs font-mono text-muted-foreground bg-white dark:bg-stone-950 px-4 py-1 rounded-md border border-stone-200/80 dark:border-stone-800 text-center max-w-xs truncate">
+                <div className="text-xs font-mono text-muted-foreground bg-cream dark:bg-stone-950 px-4 py-1 rounded-md border border-stone-200/80 dark:border-stone-800 text-center max-w-xs truncate">
                   https://savethedate.wynnsolutionsmyanmar.com
                 </div>
                 <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
-                  <span className="w-2 h-2 rounded-full bg-rose-500"></span>
+                  <span className="w-2 h-2 rounded-full bg-peach ring-1 ring-neutral-800/15"></span>
                   <span className="hidden sm:inline">Production</span>
                 </div>
               </div>
@@ -167,7 +167,7 @@ const SaveTheDateShowcase: React.FC = () => {
                 />
                 
                 {/* Warm atelier overlay */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/5 via-transparent to-rose-500/10 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-champagne/5 via-transparent to-mist/10 pointer-events-none" />
               </div>
             </div>
 
@@ -185,9 +185,9 @@ const SaveTheDateShowcase: React.FC = () => {
             </div>
 
             {/* Feature Highlight Pill inside container */}
-            <div className="hidden lg:block absolute left-6 bottom-6 z-30 max-w-xs bg-white/95 dark:bg-stone-900/95 backdrop-blur-xl p-4 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-xl hover:scale-105 hover:-translate-y-1 transition-all duration-300">
+            <div className="hidden lg:block absolute left-6 bottom-6 z-30 max-w-xs bg-cream/95 dark:bg-stone-900/95 backdrop-blur-xl p-4 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-xl hover:scale-105 hover:-translate-y-1 transition-all duration-300">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-neutral-500/10 text-muted-foreground flex items-center justify-center flex-shrink-0">
                   <Layers className="w-5 h-5" />
                 </div>
                 <div>
@@ -214,12 +214,12 @@ const SaveTheDateShowcase: React.FC = () => {
               {verifiedFeatures.map((feat, index) => (
                 <div 
                   key={index}
-                  className="p-5 rounded-2xl bg-white/80 dark:bg-stone-900/70 border border-stone-200/80 dark:border-stone-800/80 shadow-sm hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] space-y-2.5 group cursor-pointer"
+                  className="p-5 rounded-2xl bg-cream/80 dark:bg-stone-900/70 border border-stone-200/80 dark:border-stone-800/80 shadow-sm hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] space-y-2.5 group cursor-pointer"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]">
+                  <div className="w-10 h-10 rounded-xl bg-neutral-500/10 text-neutral-700 dark:text-peach flex items-center justify-center group-hover:scale-110 transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]">
                     <feat.icon className="w-5 h-5" />
                   </div>
-                  <h4 className="text-base font-bold text-foreground group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+                  <h4 className="text-base font-bold text-foreground group-hover:text-neutral-700 dark:group-hover:text-neutral-400 transition-colors">
                     {feat.title}
                   </h4>
                   <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">

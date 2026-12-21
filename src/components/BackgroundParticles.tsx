@@ -8,7 +8,7 @@ interface Particle {
   vy: number;
   radius: number;
   baseRadius: number;
-  type: 'cyan' | 'dark' | 'dual' | 'ambient';
+  type: 'light' | 'dark' | 'dual' | 'ambient';
   baseOpacity: number;
   pulsePhase: number;
   pulseSpeed: number;
@@ -48,18 +48,17 @@ export const BackgroundParticles: React.FC = () => {
     setupCanvasSize();
 
     // Determine particle count based on screen width
-    const particleCount = width < 640 ? 32 : width < 1024 ? 48 : 65;
+    const particleCount = width < 640 ? 18 : width < 1024 ? 24 : 32;
 
     // Initialize particles
     const particles: Particle[] = [];
 
     for (let i = 0; i < particleCount; i++) {
       // Type distribution:
-      // ~40% cyan spots, ~35% dark spots, ~15% dual (cyan halo + dark center), ~10% ambient soft spots
       const rand = Math.random();
-      let type: Particle['type'] = 'cyan';
+      let type: Particle['type'] = 'light';
       if (rand < 0.4) {
-        type = 'cyan';
+        type = 'light';
       } else if (rand < 0.75) {
         type = 'dark';
       } else if (rand < 0.9) {
@@ -72,7 +71,7 @@ export const BackgroundParticles: React.FC = () => {
       let radius = 2.2;
       let baseOpacity = 0.5;
 
-      if (type === 'cyan') {
+      if (type === 'light') {
         radius = 1.6 + Math.random() * 1.8; // 1.6 - 3.4px
         baseOpacity = 0.45 + Math.random() * 0.35;
       } else if (type === 'dark') {
@@ -160,14 +159,14 @@ export const BackgroundParticles: React.FC = () => {
             ctx.lineTo(p2.x, p2.y);
 
             if (isDark) {
-              ctx.strokeStyle = `rgba(34, 211, 238, ${lineAlpha})`;
+              ctx.strokeStyle = `rgba(216,185,149, ${lineAlpha})`;
             } else {
-              if (p1.type === 'cyan' && p2.type === 'cyan') {
-                ctx.strokeStyle = `rgba(6, 182, 212, ${lineAlpha * 1.5})`;
+              if (p1.type === 'light' && p2.type === 'light') {
+                ctx.strokeStyle = `rgba(216,185,149, ${lineAlpha * 1.5})`;
               } else if (p1.type === 'dark' && p2.type === 'dark') {
-                ctx.strokeStyle = `rgba(15, 23, 42, ${lineAlpha * 0.8})`;
+                ctx.strokeStyle = `rgba(16, 16, 16, ${lineAlpha * 0.8})`;
               } else {
-                ctx.strokeStyle = `rgba(8, 145, 178, ${lineAlpha})`;
+                ctx.strokeStyle = `rgba(216,185,149, ${lineAlpha})`;
               }
             }
             ctx.lineWidth = 0.75;
@@ -212,39 +211,37 @@ export const BackgroundParticles: React.FC = () => {
 
         if (isDark) {
           // ================= DARK THEME =================
-          if (p.type === 'cyan') {
-            // Neon cyan spot with bright aura
-            ctx.shadowColor = 'rgba(34, 211, 238, 0.75)';
+          if (p.type === 'light') {
+            ctx.shadowColor = 'rgba(216,185,149, 0.75)';
             ctx.shadowBlur = 8;
-            ctx.fillStyle = `rgba(34, 211, 238, ${opacity})`;
+            ctx.fillStyle = `rgba(216,185,149, ${opacity})`;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
             ctx.fill();
           } else if (p.type === 'dark') {
             // Elegant silver-slate micro star dot in dark mode
-            ctx.fillStyle = `rgba(148, 163, 184, ${opacity * 0.7})`;
+            ctx.fillStyle = `rgba(216, 185, 149, ${opacity * 0.7})`;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius * 0.9, 0, Math.PI * 2);
             ctx.fill();
           } else if (p.type === 'dual') {
-            // Electric cyan core with subtle violet/cyan glow halo
-            ctx.shadowColor = 'rgba(6, 182, 212, 0.8)';
+            ctx.shadowColor = 'rgba(216,185,149, 0.8)';
             ctx.shadowBlur = 10;
-            ctx.fillStyle = `rgba(6, 182, 212, ${opacity * 0.4})`;
+            ctx.fillStyle = `rgba(216,185,149, ${opacity * 0.4})`;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius * 1.8, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.fillStyle = `rgba(224, 242, 254, ${opacity})`;
+            ctx.fillStyle = `rgba(255,211,172, ${opacity})`;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
             ctx.fill();
           } else {
             // Ambient glowing nebula bokeh
             const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius * 2);
-            grad.addColorStop(0, `rgba(34, 211, 238, ${opacity * 0.4})`);
-            grad.addColorStop(0.6, `rgba(168, 85, 247, ${opacity * 0.15})`);
-            grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            grad.addColorStop(0, `rgba(216,185,149, ${opacity * 0.4})`);
+            grad.addColorStop(0.6, `rgba(216,185,149, ${opacity * 0.15})`);
+            grad.addColorStop(1, 'rgba(16, 16, 16, 0)');
             ctx.fillStyle = grad;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius * 2, 0, Math.PI * 2);
@@ -252,42 +249,37 @@ export const BackgroundParticles: React.FC = () => {
           }
         } else {
           // ================= LIGHT THEME =================
-          // Specifically fulfilling: "particle cyan dark sportလေးတွေပြေးနေတဲ့ background"
-          if (p.type === 'cyan') {
-            // Vibrant Cyan Spot with luminous cyan aura
-            ctx.shadowColor = 'rgba(6, 182, 212, 0.55)';
+          if (p.type === 'light') {
+            ctx.shadowColor = 'rgba(216,185,149, 0.55)';
             ctx.shadowBlur = 6;
-            ctx.fillStyle = `rgba(6, 182, 212, ${opacity})`;
+            ctx.fillStyle = `rgba(216,185,149, ${opacity})`;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
             ctx.fill();
           } else if (p.type === 'dark') {
             // Crisp Dark Slate/Charcoal Spot
-            ctx.fillStyle = `rgba(15, 23, 42, ${opacity * 0.85})`;
+            ctx.fillStyle = `rgba(16, 16, 16, ${opacity * 0.85})`;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
             ctx.fill();
           } else if (p.type === 'dual') {
-            // "Cyan Dark Spot" — Crisp dark center spot enveloped in glowing cyan halo!
-            ctx.shadowColor = 'rgba(6, 182, 212, 0.6)';
+            ctx.shadowColor = 'rgba(216,185,149, 0.6)';
             ctx.shadowBlur = 7;
-            // Cyan halo
-            ctx.fillStyle = `rgba(6, 182, 212, ${opacity * 0.45})`;
+            ctx.fillStyle = `rgba(216,185,149, ${opacity * 0.45})`;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius * 1.9, 0, Math.PI * 2);
             ctx.fill();
 
             // Dark center spot
-            ctx.fillStyle = `rgba(15, 23, 42, ${opacity * 0.9})`;
+            ctx.fillStyle = `rgba(16, 16, 16, ${opacity * 0.9})`;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
             ctx.fill();
           } else {
-            // Soft floating ambient cyan bokeh spot
             const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius * 2);
-            grad.addColorStop(0, `rgba(6, 182, 212, ${opacity * 0.35})`);
-            grad.addColorStop(0.6, `rgba(14, 165, 233, ${opacity * 0.12})`);
-            grad.addColorStop(1, 'rgba(6, 182, 212, 0)');
+            grad.addColorStop(0, `rgba(216,185,149, ${opacity * 0.35})`);
+            grad.addColorStop(0.6, `rgba(216,185,149, ${opacity * 0.12})`);
+            grad.addColorStop(1, 'rgba(216,185,149, 0)');
             ctx.fillStyle = grad;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius * 2, 0, Math.PI * 2);

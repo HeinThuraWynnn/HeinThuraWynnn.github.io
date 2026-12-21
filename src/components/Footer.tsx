@@ -53,19 +53,19 @@ const Footer = () => {
       name: 'GitHub',
       icon: <Github className="w-5 h-5" />,
       href: 'https://github.com/wynnsolutions',
-      color: 'hover:text-gray-900 dark:hover:text-white'
+      color: 'hover:text-gray-900 dark:hover:text-cream'
     },
     {
       name: 'LinkedIn',
       icon: <Linkedin className="w-5 h-5" />,
       href: 'https://linkedin.com/in/wynnsolutions',
-      color: 'hover:text-blue-600'
+      color: 'hover:text-neutral-700'
     },
     {
       name: 'Twitter',
       icon: <Twitter className="w-5 h-5" />,
       href: 'https://twitter.com/wynnsolutions',
-      color: 'hover:text-blue-400'
+      color: 'hover:text-neutral-400'
     }
   ];
 
@@ -76,7 +76,7 @@ const Footer = () => {
       top: `${(i * 23 + 11) % 94 + 3}%`,
       duration: 4 + (i % 5) * 0.8,
       delay: (i % 7) * 0.4,
-      isCyan: i % 2 === 0,
+      isChampagne: i % 2 === 0,
       isDual: i % 5 === 0,
     }));
   }, []);
@@ -84,24 +84,24 @@ const Footer = () => {
   return (
     <footer className="relative overflow-hidden transition-colors duration-300" style={{
       background: theme === 'dark'
-        ? 'linear-gradient(135deg, #000000 0%, #0a0a0a 25%, #1a1a2e 50%, #16213e 75%, #0f3460 100%)'
-        : 'linear-gradient(135deg, #fdfbf7 0%, #f3f4f6 100%)'
+        ? 'linear-gradient(135deg, #292929 0%, #101010 25%, #292929 50%, #292929 75%, #343434 100%)'
+        : 'linear-gradient(135deg, #FFF8E7 0%, #F4EEE5 100%)'
     }}>
-      {/* Animated Background Elements - Ambient Cyan and Dark Spots */}
+      {/* Animated Background Elements - Warm pastel and dark spots */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Floating Particles */}
         {footerParticles.map((p) => {
           let particleClass = '';
           if (theme === 'dark') {
-            particleClass = p.isCyan
-              ? 'w-1.5 h-1.5 bg-cyan-300/60 shadow-[0_0_8px_rgba(34,211,238,0.7)]'
-              : 'w-1 h-1 bg-cyan-400/35';
+            particleClass = p.isChampagne
+              ? 'w-1.5 h-1.5 bg-neutral-300/60 shadow-[0_0_8px_rgba(127,166,196,0.7)]'
+              : 'w-1 h-1 bg-neutral-400/35';
           } else {
             // Light Theme: Cyan and Dark Spots
             if (p.isDual) {
-              particleClass = 'w-2 h-2 rounded-full border border-cyan-500/60 bg-slate-900/60 shadow-[0_0_6px_rgba(6,182,212,0.4)]';
-            } else if (p.isCyan) {
-              particleClass = 'w-1.5 h-1.5 bg-cyan-500/70 shadow-[0_0_6px_rgba(6,182,212,0.5)]';
+              particleClass = 'w-2 h-2 rounded-full border border-neutral-500/60 bg-slate-900/60 shadow-[0_0_6px_rgba(127,166,196,0.4)]';
+            } else if (p.isChampagne) {
+              particleClass = 'w-1.5 h-1.5 bg-neutral-500/70 shadow-[0_0_6px_rgba(127,166,196,0.5)]';
             } else {
               particleClass = 'w-1.5 h-1.5 bg-slate-800/50';
             }
@@ -135,7 +135,7 @@ const Footer = () => {
         <motion.div
           className="absolute top-20 left-10 w-64 h-32 opacity-10"
           style={{
-            background: 'linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%)',
+            background: 'linear-gradient(135deg, #007EBC 0%, #355872 100%)',
             borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%',
             filter: 'blur(40px)',
           }}
@@ -158,8 +158,8 @@ const Footer = () => {
           <div className="absolute inset-0 opacity-5">
             <div className="w-full h-full" style={{
               backgroundImage: `
-                linear-gradient(rgba(6,182,212,0.1) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(6,182,212,0.1) 1px, transparent 1px)
+                linear-gradient(rgba(127,166,196,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(127,166,196,0.1) 1px, transparent 1px)
               `,
               backgroundSize: '50px 50px'
             }} />
@@ -182,48 +182,15 @@ const Footer = () => {
               className="flex items-center mb-6 group"
               whileHover={{ scale: 1.02 }}
             >
-              <motion.div
-                className="relative w-12 h-12 rounded-2xl flex items-center justify-center mr-4 overflow-hidden"
-                style={{
-                  background: 'linear-gradient(135deg, #06b6d4 0%, #8b5cf6 50%, #ec4899 100%)',
-                  boxShadow: '0 0 30px rgba(6,182,212,0.4)',
-                }}
-                whileHover={{ rotate: 360 }}
-                transition={{ duration: 0.8 }}
-              >
-                <div className="absolute inset-0 bg-black/20 backdrop-blur-sm" />
-                <img
-                  src="/w-logo.svg"
-                  alt="Wynn Solutions Myanmar Logo"
-                  className="w-8 h-8 relative z-10 filter brightness-0 invert"
-                />
-
-                {/* Orbiting particles */}
-                {[...Array(8)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute w-1 h-1 bg-cyan-400 rounded-full"
-                    style={{
-                      left: '50%',
-                      top: '50%',
-                    }}
-                    animate={{
-                      x: Math.cos((i * 45) * Math.PI / 180) * 30,
-                      y: Math.sin((i * 45) * Math.PI / 180) * 30,
-                      opacity: [0, 1, 0],
-                    }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      delay: i * 0.2,
-                    }}
-                  />
-                ))}
-              </motion.div>
+              <img
+                src="/w-logo.svg"
+                alt="Wynn Solutions Myanmar Logo"
+                className="mr-4 w-12 rounded-lg bg-neutral-950 p-2 dark:bg-transparent"
+              />
 
               <div className="flex flex-col">
                 <motion.h3
-                  className="text-xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent"
+                  className="text-xl font-bold text-foreground"
                   animate={{
                     backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
                   }}
@@ -234,7 +201,7 @@ const Footer = () => {
                 >
                   Wynn Solutions Myanmar
                 </motion.h3>
-                <span className="text-sm text-cyan-500 dark:text-cyan-300/70">Future Tech Solutions</span>
+                <span className="text-sm text-muted-foreground dark:text-neutral-300/70">Future Tech Solutions</span>
               </div>
             </motion.div>
 
@@ -242,13 +209,13 @@ const Footer = () => {
               className="p-6 rounded-2xl mb-6 relative overflow-hidden"
               style={{
                 background: theme === 'dark'
-                  ? 'linear-gradient(135deg, rgba(6,182,212,0.1) 0%, rgba(168,85,247,0.1) 100%)'
-                  : 'rgba(255, 255, 255, 0.5)',
+                  ? 'linear-gradient(135deg, rgba(127,166,196,0.1) 0%, rgba(127,166,196,0.1) 100%)'
+                  : 'rgba(255, 248, 231, 0.5)',
                 backdropFilter: 'blur(20px)',
-                border: theme === 'dark' ? '1px solid rgba(6,182,212,0.2)' : '1px solid rgba(0,0,0,0.05)',
+                border: theme === 'dark' ? '1px solid rgba(127,166,196,0.2)' : '1px solid rgba(16, 16, 16,0.05)',
               }}
               whileHover={{
-                boxShadow: '0 0 40px rgba(6,182,212,0.2)',
+                boxShadow: '0 0 40px rgba(127,166,196,0.2)',
                 scale: 1.02,
               }}
             >
@@ -263,19 +230,19 @@ const Footer = () => {
                 {
                   icon: Mail,
                   text: 'wynnsolutionsmyanmar@gmail.com',
-                  color: 'text-cyan-500 dark:text-cyan-400',
+                  color: 'text-muted-foreground dark:text-neutral-400',
                   href: 'mailto:wynnsolutionsmyanmar@gmail.com'
                 },
                 {
                   icon: Phone,
                   text: '+669-557-368-03',
-                  color: 'text-purple-500 dark:text-purple-400',
+                  color: 'text-muted-foreground dark:text-neutral-400',
                   href: 'tel:+66955736803'
                 },
                 {
                   icon: MapPin,
                   text: 'Yangon, Myanmar',
-                  color: 'text-pink-500 dark:text-pink-400',
+                  color: 'text-muted-foreground dark:text-neutral-400',
                   href: 'https://maps.google.com/?q=Yangon,Myanmar',
                   target: '_blank'
                 }
@@ -293,8 +260,8 @@ const Footer = () => {
                     className={`w-8 h-8 rounded-lg ${item.color} mr-3 flex items-center justify-center`}
                     style={{
                       background: theme === 'dark'
-                        ? 'linear-gradient(135deg, rgba(6,182,212,0.2) 0%, rgba(168,85,247,0.2) 100%)'
-                        : 'rgba(0,0,0,0.05)',
+                        ? 'linear-gradient(135deg, rgba(127,166,196,0.2) 0%, rgba(127,166,196,0.2) 100%)'
+                        : 'rgba(16, 16, 16,0.05)',
                       backdropFilter: 'blur(10px)',
                     }}
                     whileHover={{ rotate: 360 }}
@@ -317,7 +284,7 @@ const Footer = () => {
             className="relative"
           >
             <div className="flex items-center mb-6">
-              <Zap className="w-5 h-5 text-cyan-400 mr-2" />
+              <Zap className="w-5 h-5 text-neutral-400 mr-2" />
               <h4 className="text-lg font-semibold text-foreground">Quick Links</h4>
             </div>
 
@@ -347,8 +314,8 @@ const Footer = () => {
                       whileHover={{
                         x: 10,
                         background: theme === 'dark'
-                          ? 'linear-gradient(135deg, rgba(6,182,212,0.1) 0%, rgba(168,85,247,0.1) 100%)'
-                          : 'rgba(0,0,0,0.05)',
+                          ? 'linear-gradient(135deg, rgba(127,166,196,0.1) 0%, rgba(127,166,196,0.1) 100%)'
+                          : 'rgba(16, 16, 16,0.05)',
                       }}
                     >
                       <span className="relative z-10 text-sm flex items-center">
@@ -370,7 +337,7 @@ const Footer = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <div className="flex items-center mb-6">
-              <Sparkles className="w-5 h-5 text-purple-400 mr-2" />
+              <Sparkles className="w-5 h-5 text-neutral-400 mr-2" />
               <h4 className="text-lg font-semibold text-foreground">Services</h4>
             </div>
 
@@ -389,8 +356,8 @@ const Footer = () => {
                     whileHover={{
                       x: 10,
                       background: theme === 'dark'
-                        ? 'linear-gradient(135deg, rgba(168,85,247,0.1) 0%, rgba(236,72,153,0.1) 100%)'
-                        : 'rgba(0,0,0,0.05)',
+                        ? 'linear-gradient(135deg, rgba(127,166,196,0.1) 0%, rgba(127,166,196,0.1) 100%)'
+                        : 'rgba(16, 16, 16,0.05)',
                     }}
                   >
                     <span className="relative z-10 text-sm flex items-center">
@@ -411,7 +378,7 @@ const Footer = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
           >
             <div className="flex items-center mb-6">
-              <Heart className="w-5 h-5 text-pink-400 mr-2" />
+              <Heart className="w-5 h-5 text-neutral-400 mr-2" />
               <h4 className="text-lg font-semibold text-foreground">Stay Connected</h4>
             </div>
 
@@ -419,10 +386,10 @@ const Footer = () => {
               className="p-4 rounded-2xl mb-6 relative overflow-hidden"
               style={{
                 background: theme === 'dark'
-                  ? 'linear-gradient(135deg, rgba(236,72,153,0.1) 0%, rgba(168,85,247,0.1) 100%)'
-                  : 'rgba(255, 255, 255, 0.5)',
+                  ? 'linear-gradient(135deg, rgba(127,166,196,0.1) 0%, rgba(127,166,196,0.1) 100%)'
+                  : 'rgba(255, 248, 231, 0.5)',
                 backdropFilter: 'blur(20px)',
-                border: theme === 'dark' ? '1px solid rgba(236,72,153,0.2)' : '1px solid rgba(0,0,0,0.05)',
+                border: theme === 'dark' ? '1px solid rgba(127,166,196,0.2)' : '1px solid rgba(16, 16, 16,0.05)',
               }}
             >
               <p className="text-muted-foreground text-sm mb-4">
@@ -441,15 +408,15 @@ const Footer = () => {
                   className="relative p-3 rounded-xl text-muted-foreground hover:text-foreground transition-all duration-300 group overflow-hidden"
                   style={{
                     background: theme === 'dark'
-                      ? 'linear-gradient(135deg, rgba(6,182,212,0.1) 0%, rgba(168,85,247,0.1) 100%)'
-                      : 'rgba(0,0,0,0.05)',
+                      ? 'linear-gradient(135deg, rgba(127,166,196,0.1) 0%, rgba(127,166,196,0.1) 100%)'
+                      : 'rgba(16, 16, 16,0.05)',
                     backdropFilter: 'blur(10px)',
-                    border: theme === 'dark' ? '1px solid rgba(6,182,212,0.2)' : '1px solid rgba(0,0,0,0.05)',
+                    border: theme === 'dark' ? '1px solid rgba(127,166,196,0.2)' : '1px solid rgba(16, 16, 16,0.05)',
                   }}
                   whileHover={{
                     scale: 1.1,
                     y: -5,
-                    boxShadow: '0 10px 30px rgba(6,182,212,0.3)',
+                    boxShadow: '0 10px 30px rgba(127,166,196,0.3)',
                   }}
                   whileTap={{ scale: 0.95 }}
                   aria-label={social.name}
@@ -464,17 +431,17 @@ const Footer = () => {
               className="p-4 rounded-2xl relative overflow-hidden"
               style={{
                 background: theme === 'dark'
-                  ? 'linear-gradient(135deg, rgba(6,182,212,0.1) 0%, rgba(168,85,247,0.1) 100%)'
-                  : 'rgba(255, 255, 255, 0.5)',
+                  ? 'linear-gradient(135deg, rgba(127,166,196,0.1) 0%, rgba(127,166,196,0.1) 100%)'
+                  : 'rgba(255, 248, 231, 0.5)',
                 backdropFilter: 'blur(20px)',
-                border: theme === 'dark' ? '1px solid rgba(6,182,212,0.2)' : '1px solid rgba(0,0,0,0.05)',
+                border: theme === 'dark' ? '1px solid rgba(127,166,196,0.2)' : '1px solid rgba(16, 16, 16,0.05)',
               }}
               whileHover={{
-                boxShadow: '0 0 40px rgba(6,182,212,0.2)',
+                boxShadow: '0 0 40px rgba(127,166,196,0.2)',
               }}
             >
               <h5 className="font-medium mb-3 text-foreground flex items-center">
-                <Sparkles className="w-4 h-4 mr-2 text-cyan-400" />
+                <Sparkles className="w-4 h-4 mr-2 text-neutral-400" />
                 Tech Newsletter
               </h5>
 
@@ -486,18 +453,18 @@ const Footer = () => {
                   placeholder="Your email address"
                   required
                   aria-label="Email address for newsletter"
-                  className={`flex-1 min-w-0 px-3.5 py-2.5 rounded-l-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 placeholder:text-muted-foreground/60 transition-colors ${
+                  className={`flex-1 min-w-0 px-3.5 py-2.5 rounded-l-xl text-sm focus:outline-none focus:ring-2 focus:ring-neutral-500 placeholder:text-muted-foreground/85 transition-colors ${
                     theme === 'dark'
-                      ? 'text-white bg-slate-950/60 border border-cyan-500/20'
-                      : 'text-slate-900 bg-white/90 border border-slate-200'
+                      ? 'text-cream bg-slate-950/60 border border-neutral-500/20'
+                      : 'text-slate-900 bg-cream/90 border border-slate-200'
                   }`}
                 />
                 <motion.button
                   type="submit"
                   aria-label="Submit newsletter subscription"
-                  className="px-4 py-2.5 rounded-r-xl transition-all duration-300 border border-cyan-500/30 flex-shrink-0 flex items-center justify-center text-cyan-700 dark:text-cyan-300 cursor-pointer"
+                  className="px-4 py-2.5 rounded-r-xl transition-all duration-300 border border-neutral-500/30 flex-shrink-0 flex items-center justify-center text-neutral-700 dark:text-neutral-300 cursor-pointer"
                   style={{
-                    background: 'linear-gradient(135deg, rgba(6,182,212,0.25) 0%, rgba(168,85,247,0.25) 100%)',
+                    background: 'linear-gradient(135deg, rgba(127,166,196,0.25) 0%, rgba(127,166,196,0.25) 100%)',
                     backdropFilter: 'blur(10px)',
                   }}
                   whileHover={{
@@ -514,7 +481,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="relative z-10 border-t border-cyan-500/20">
+      <div className="relative z-10 border-t border-neutral-500/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <motion.div
@@ -534,7 +501,7 @@ const Footer = () => {
                   repeat: Infinity,
                 }}
               >
-                <Heart className="w-4 h-4 mx-1 text-red-500" />
+                <Heart className="w-4 h-4 mx-1 text-neutral-700 dark:text-peach" />
               </motion.div>
               <span>in Myanmar</span>
             </motion.div>
@@ -542,13 +509,13 @@ const Footer = () => {
             <div className="flex items-center space-x-6">
               <Link
                 to="/privacy"
-                className="text-muted-foreground hover:text-cyan-400 transition-colors duration-300 text-sm"
+                className="text-muted-foreground hover:text-neutral-400 transition-colors duration-300 text-sm"
               >
                 Privacy Policy
               </Link>
               <Link
                 to="/terms"
-                className="text-muted-foreground hover:text-cyan-400 transition-colors duration-300 text-sm"
+                className="text-muted-foreground hover:text-neutral-400 transition-colors duration-300 text-sm"
               >
                 Terms of Service
               </Link>
@@ -557,19 +524,19 @@ const Footer = () => {
                 onClick={scrollToTop}
                 className="relative p-3 rounded-xl transition-all duration-300 group overflow-hidden"
                 style={{
-                  background: 'linear-gradient(135deg, rgba(6,182,212,0.2) 0%, rgba(168,85,247,0.2) 100%)',
+                  background: 'linear-gradient(135deg, rgba(127,166,196,0.2) 0%, rgba(127,166,196,0.2) 100%)',
                   backdropFilter: 'blur(10px)',
-                  border: '1px solid rgba(6,182,212,0.3)',
+                  border: '1px solid rgba(127,166,196,0.3)',
                 }}
                 whileHover={{
                   scale: 1.1,
                   y: -5,
-                  boxShadow: '0 10px 30px rgba(6,182,212,0.3)',
+                  boxShadow: '0 10px 30px rgba(127,166,196,0.3)',
                 }}
                 whileTap={{ scale: 0.9 }}
                 aria-label="Scroll to top"
               >
-                <ArrowUp className="w-4 h-4 text-white relative z-10" />
+                <ArrowUp className="w-4 h-4 text-cream relative z-10" />
               </motion.button>
             </div>
           </div>

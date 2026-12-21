@@ -8,27 +8,27 @@ const TermsOfService = () => {
 
   const sections = [
     {
-      icon: <CheckCircle className="w-6 h-6 text-green-400" />,
+      icon: <CheckCircle className="w-6 h-6 text-neutral-400" />,
       title: "1. Acceptance of Terms",
       content: "By accessing and using this website, you accept and agree to be bound by the terms and provision of this agreement. In addition, when using these particular services, you shall be subject to any posted guidelines or rules applicable to such services."
     },
     {
-      icon: <Scale className="w-6 h-6 text-cyan-400" />,
+      icon: <Scale className="w-6 h-6 text-neutral-400" />,
       title: "2. Use License",
       content: "Permission is granted to temporarily download one copy of the materials (information or software) on Wynn Solutions Myanmar's website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title."
     },
     {
-      icon: <AlertTriangle className="w-6 h-6 text-yellow-400" />,
+      icon: <AlertTriangle className="w-6 h-6 text-neutral-400" />,
       title: "3. Disclaimer",
       content: "The materials on Wynn Solutions Myanmar's website are provided on an 'as is' basis. Wynn Solutions Myanmar makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights."
     },
     {
-      icon: <ShieldCheck className="w-6 h-6 text-purple-400" />,
+      icon: <ShieldCheck className="w-6 h-6 text-neutral-400" />,
       title: "4. Limitations",
       content: "In no event shall Wynn Solutions Myanmar or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on Wynn Solutions Myanmar's website."
     },
     {
-      icon: <HelpCircle className="w-6 h-6 text-pink-400" />,
+      icon: <HelpCircle className="w-6 h-6 text-neutral-400" />,
       title: "5. Governing Law",
       content: "These terms and conditions are governed by and construed in accordance with the laws of Myanmar and you irrevocably submit to the exclusive jurisdiction of the courts in that State or location."
     }
@@ -36,19 +36,19 @@ const TermsOfService = () => {
 
   return (
     <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      <SEO 
-        title="Terms of Service - Wynn Solutions Myanmar | User Agreement" 
+      <SEO
+        title="Terms of Service - Wynn Solutions Myanmar | User Agreement"
         description="Review the Terms of Service for Wynn Solutions Myanmar. Understand the rules, guidelines, and legal agreements governing the use of our website and services."
         keywords="terms of service, user agreement, legal terms, conditions of use, Wynn Solutions Myanmar terms, service agreement, disclaimer, liability limitations"
       />
 
       {/* Background Elements */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className={`absolute inset-0 ${theme === 'dark' ? 'opacity-20' : 'opacity-5'}`} 
+        <div className={`absolute inset-0 ${theme === 'dark' ? 'opacity-20' : 'opacity-5'}`}
           style={{
-            backgroundImage: `linear-gradient(45deg, ${theme === 'dark' ? '#8b5cf6' : '#000'} 1px, transparent 1px)`,
+            backgroundImage: `linear-gradient(45deg, ${theme === 'dark' ? '#343434' : '#292929'} 1px, transparent 1px)`,
             backgroundSize: '40px 40px'
-          }} 
+          }}
         />
       </div>
 
@@ -59,9 +59,9 @@ const TermsOfService = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center justify-center p-3 rounded-2xl mb-6 bg-gradient-to-r from-purple-500/10 to-pink-500/10 backdrop-blur-sm border border-purple-500/20">
-            <FileText className="w-8 h-8 text-purple-400 mr-3" />
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+          <div className="inline-flex items-center justify-center p-3 rounded-2xl mb-6 bg-gradient-to-r from-champagne/10 to-mist/10 backdrop-blur-sm border border-neutral-500/20">
+            <FileText className="w-8 h-8 text-neutral-400 mr-3" />
+            <h1 className="text-4xl font-bold heading-accent">
               Terms of Service
             </h1>
           </div>
@@ -81,13 +81,13 @@ const TermsOfService = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
               className={`p-6 rounded-2xl border transition-all duration-300 ${
-                theme === 'dark' 
-                  ? 'bg-white/5 border-white/10 hover:border-purple-500/30 hover:bg-white/10' 
-                  : 'bg-white border-gray-100 shadow-lg hover:shadow-xl'
+                theme === 'dark'
+                  ? 'bg-cream/5 border-cream/10 hover:border-neutral-500/30 hover:bg-cream/10'
+                  : 'bg-cream border-gray-100 shadow-lg hover:shadow-xl'
               }`}
             >
               <div className="flex items-start">
-                <div className={`p-3 rounded-xl mr-4 ${theme === 'dark' ? 'bg-white/5' : 'bg-gray-50'}`}>
+                <div className={`p-3 rounded-xl mr-4 ${theme === 'dark' ? 'bg-cream/5' : 'bg-gray-50'}`}>
                   {section.icon}
                 </div>
                 <div>
@@ -110,18 +110,18 @@ const TermsOfService = () => {
           <p className="text-muted-foreground mb-6">
             By using our website, you agree to these terms.
           </p>
-          <a 
+          <a
             href="/"
             className="inline-flex items-center px-6 py-3 rounded-xl font-medium transition-all duration-300 group overflow-hidden relative"
             style={{
-              background: 'linear-gradient(135deg, rgba(168,85,247,0.2) 0%, rgba(236,72,153,0.2) 100%)',
-              border: '1px solid rgba(168,85,247,0.3)',
+              background: 'linear-gradient(135deg, rgba(133,206,209,0.2) 0%, rgba(133,206,209,0.2) 100%)',
+              border: '1px solid rgba(133,206,209,0.3)',
             }}
           >
-            <span className="relative z-10 text-purple-500 dark:text-purple-300 group-hover:text-white transition-colors duration-300">
+            <span className="relative z-10 text-muted-foreground dark:text-neutral-300 group-hover:text-cream transition-colors duration-300">
               Return to Home
             </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute inset-0 bg-neutral-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </a>
         </motion.div>
       </div>

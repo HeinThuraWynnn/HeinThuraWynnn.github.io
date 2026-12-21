@@ -17,7 +17,7 @@ const GuanOraShowcase: React.FC = () => {
         {/* Section Index Marker */}
         <div className="flex items-center justify-between mb-6 sm:mb-8">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs sm:text-sm font-semibold tracking-wider text-cyan-700 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/70 px-3 py-1 rounded-md border border-cyan-200 dark:border-cyan-800">
+            <span className="font-mono text-xs sm:text-sm font-semibold tracking-wider text-neutral-700 dark:text-neutral-300 bg-neutral-50 dark:bg-neutral-950/70 px-3 py-1 rounded-md border border-neutral-200 dark:border-neutral-800">
               01 — FLAGSHIP PRODUCT
             </span>
             {/* Section Index Marker */}
@@ -29,7 +29,7 @@ const GuanOraShowcase: React.FC = () => {
             href="https://www.guanora.site/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-cyan-600 dark:text-cyan-400 hover:underline group"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-neutral-700 dark:text-aqua hover:underline group"
           >
             <span>Live Mini App</span>
             <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -37,21 +37,21 @@ const GuanOraShowcase: React.FC = () => {
         </div>
 
         {/* Large Cinematic Rounded Container */}
-        <div className="cinematic-container relative bg-gradient-to-b from-slate-50 via-white to-slate-100 dark:from-[#0B0F19] dark:via-[#090D16] dark:to-[#070A10] p-6 sm:p-10 md:p-12 lg:p-16 shadow-xl dark:shadow-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800/80">
+        <div className="cinematic-container relative bg-gradient-to-b from-slate-50 via-cream to-slate-100 dark:from-[#292929] dark:via-[#292929] dark:to-[#101010] p-6 sm:p-10 md:p-12 lg:p-16 shadow-xl dark:shadow-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800/80">
           
-          {/* Subtle Ambient Brand Atmosphere (Lilac & Cyan Fluently Blobs) */}
+          {/* Subtle Ambient Brand Atmosphere (Blue highlights) */}
           <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-            <div className="gradient-blob gradient-blob-a bg-gradient-to-r from-purple-500/20 via-cyan-500/15 to-transparent" />
-            <div className="gradient-blob gradient-blob-b bg-gradient-to-r from-cyan-400/15 via-blue-500/10 to-transparent" />
-            <div className="absolute bottom-0 right-0 w-[500px] h-[300px] bg-amber-500/5 rounded-full blur-3xl" />
+            <div className="gradient-blob gradient-blob-a bg-gradient-to-r from-champagne/20 via-aqua/15 to-transparent" />
+            <div className="gradient-blob gradient-blob-b bg-gradient-to-r from-champagne/15 via-aqua/10 to-transparent" />
+            <div className="absolute bottom-0 right-0 w-[500px] h-[300px] bg-neutral-500/5 rounded-full blur-3xl" />
           </div>
 
           {/* Centered Editorial Header (Always 100% visible) */}
           <div className="max-w-3xl mx-auto text-center space-y-5">
             
             {/* Award Pill with Spring Hover */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 shadow-sm hover:scale-105 transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]">
-              <Trophy className="w-4 h-4 text-amber-500" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-neutral-500/10 border border-neutral-500/30 text-neutral-700 dark:text-neutral-300 shadow-sm hover:scale-105 transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]">
+              <Trophy className="w-4 h-4 text-muted-foreground" />
               <span>AWARD-WINNING INNOVATION</span>
             </div>
 
@@ -71,7 +71,7 @@ const GuanOraShowcase: React.FC = () => {
                 href="https://www.guanora.site/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-600 text-white shadow-lg hover:shadow-cyan-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 inline-flex items-center gap-2 group cursor-pointer"
+                className="px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-gradient-to-r from-champagne to-mist text-neutral-900 shadow-lg hover:shadow-neutral-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 inline-flex items-center gap-2 group cursor-pointer"
               >
                 <span className="block h-[20px] overflow-hidden leading-[20px]">
                   <span className="block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[20px]">
@@ -85,12 +85,12 @@ const GuanOraShowcase: React.FC = () => {
               </a>
 
               <div className="flex items-center gap-2 text-xs text-muted-foreground font-medium px-3.5 py-2 rounded-lg bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 hover:scale-105 transition-transform duration-300">
-                <span className="w-2 h-2 rounded-full bg-cyan-500"></span>
+                <span className="w-2 h-2 rounded-full bg-aqua ring-1 ring-neutral-800/15"></span>
                 <span>Role: Product Owner (PO)</span>
               </div>
 
               <div className="flex items-center gap-2 text-xs text-muted-foreground font-medium px-3.5 py-2 rounded-lg bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 hover:scale-105 transition-transform duration-300">
-                <Smartphone className="w-3.5 h-3.5 text-purple-500" />
+                <Smartphone className="w-3.5 h-3.5 text-muted-foreground" />
                 <span>Telegram Mini App</span>
               </div>
             </div>
@@ -104,15 +104,15 @@ const GuanOraShowcase: React.FC = () => {
               {/* Browser Window Header */}
               <div className="px-4 py-3 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                 <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 rounded-full bg-rose-400" />
-                  <div className="w-3 h-3 rounded-full bg-amber-400" />
-                  <div className="w-3 h-3 rounded-full bg-emerald-400" />
+                  <div className="w-3 h-3 rounded-full bg-peach" />
+                  <div className="w-3 h-3 rounded-full bg-cream" />
+                  <div className="w-3 h-3 rounded-full bg-aqua" />
                 </div>
-                <div className="text-xs font-mono text-muted-foreground bg-white dark:bg-slate-950 px-4 py-1 rounded-md border border-slate-200/80 dark:border-slate-800 text-center max-w-xs truncate">
+                <div className="text-xs font-mono text-muted-foreground bg-cream dark:bg-slate-950 px-4 py-1 rounded-md border border-slate-200/80 dark:border-slate-800 text-center max-w-xs truncate">
                   https://www.guanora.site
                 </div>
                 <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span className="w-2 h-2 rounded-full bg-aqua ring-1 ring-neutral-800/15"></span>
                   <span className="hidden sm:inline">Edge Live</span>
                 </div>
               </div>
@@ -127,7 +127,7 @@ const GuanOraShowcase: React.FC = () => {
                 />
                 
                 {/* Sheen highlight */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500/5 via-transparent to-purple-500/10 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-champagne/5 via-transparent to-mist/10 pointer-events-none" />
               </div>
             </div>
 
@@ -145,20 +145,20 @@ const GuanOraShowcase: React.FC = () => {
             <div className="mt-8 lg:mt-0 lg:absolute lg:right-6 lg:bottom-6 z-30 max-w-md lg:max-w-sm w-full mx-auto">
               <div className="award-card shadow-xl lg:shadow-2xl backdrop-blur-xl transform lg:rotate-1 hover:rotate-0 hover:scale-[1.02] transition-all duration-300">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-500 flex items-center justify-center flex-shrink-0 text-2xl shadow-inner border border-amber-500/30">
+                  <div className="w-12 h-12 rounded-xl bg-neutral-500/20 text-muted-foreground flex items-center justify-center flex-shrink-0 text-2xl shadow-inner border border-neutral-500/30">
                     🏆
                   </div>
                   <div className="space-y-1.5 flex-1">
-                    <div className="text-[10px] sm:text-xs font-mono font-bold tracking-wider uppercase text-amber-800 dark:text-amber-400">
+                    <div className="text-[10px] sm:text-xs font-mono font-bold tracking-wider uppercase text-neutral-800 dark:text-aqua">
                       Verified Competition Honor
                     </div>
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-amber-100 leading-snug">
+                    <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-neutral-100 leading-snug">
                       Innovation Award Winner
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-700 dark:text-amber-200/90 font-medium leading-normal">
+                    <p className="text-xs sm:text-sm text-slate-700 dark:text-neutral-200/90 font-medium leading-normal">
                       FutureFit Ventures Business Plan Competition 2026
                     </p>
-                    <div className="pt-1.5 flex items-center justify-between text-[11px] text-slate-600 dark:text-amber-300/70 border-t border-amber-500/20">
+                    <div className="pt-1.5 flex items-center justify-between text-[11px] text-slate-600 dark:text-neutral-300/70 border-t border-neutral-500/20">
                       <span>Strategy First International College</span>
                       <span className="font-mono font-semibold">2026</span>
                     </div>
@@ -174,7 +174,7 @@ const GuanOraShowcase: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
               
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-purple-600 dark:text-purple-400">
+                <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-neutral-700 dark:text-aqua">
                   <Compass className="w-3.5 h-3.5" />
                   <span>The Problem</span>
                 </div>
@@ -187,7 +187,7 @@ const GuanOraShowcase: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+                <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-neutral-700 dark:text-aqua">
                   <Zap className="w-3.5 h-3.5" />
                   <span>The Idea</span>
                 </div>
@@ -200,7 +200,7 @@ const GuanOraShowcase: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-neutral-700 dark:text-aqua">
                   <HeartHandshake className="w-3.5 h-3.5" />
                   <span>The Product</span>
                 </div>
@@ -213,7 +213,7 @@ const GuanOraShowcase: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-neutral-700 dark:text-aqua">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>The Execution</span>
                 </div>

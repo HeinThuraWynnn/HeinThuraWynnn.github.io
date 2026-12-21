@@ -76,19 +76,19 @@ const Capabilities: React.FC = () => {
           {capabilities.map((item) => (
             <div
               key={item.index}
-              className="py-8 sm:py-10 group transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-slate-50/50 dark:hover:bg-slate-900/30 px-2 sm:px-4 rounded-xl hover:translate-x-1"
+              className="reveal-row py-8 sm:py-10 group transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-slate-50/50 dark:hover:bg-slate-900/30 px-2 sm:px-4 rounded-xl hover:translate-x-1"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start">
                 
                 {/* Index & Category Name */}
                 <div className="lg:col-span-4 flex items-baseline gap-4">
-                  <span className="font-mono text-xs sm:text-sm text-muted-foreground/60 font-semibold group-hover:text-cyan-500 transition-colors">
+                  <span className="font-mono text-xs sm:text-sm text-muted-foreground/85 font-semibold group-hover:text-muted-foreground transition-colors">
                     {item.index}
                   </span>
                   <div className="space-y-1">
-                    <h3 className="text-lg sm:text-xl font-bold text-foreground group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors flex items-center gap-2">
+                    <h3 className="text-lg sm:text-xl font-bold text-foreground group-hover:text-neutral-700 dark:group-hover:text-neutral-400 transition-colors flex items-center gap-2">
                       <span>{item.category}</span>
-                      <span className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] text-cyan-500 text-sm">→</span>
+                      <span className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] text-muted-foreground text-sm">→</span>
                     </h3>
                   </div>
                 </div>
@@ -105,7 +105,7 @@ const Capabilities: React.FC = () => {
                   {item.technologies.map((tech, tIdx) => (
                     <span
                       key={tIdx}
-                      className="text-xs px-2.5 py-1 rounded-md font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60 font-medium transition-transform duration-200 ease-[cubic-bezier(0.34,1.4,0.64,1)] hover:scale-105 hover:border-cyan-400/40"
+                      className="text-xs px-2.5 py-1 rounded-md font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60 font-medium transition-transform duration-200 ease-[cubic-bezier(0.34,1.4,0.64,1)] hover:scale-105 hover:border-neutral-400/40"
                     >
                       {tech}
                     </span>

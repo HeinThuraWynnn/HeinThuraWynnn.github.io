@@ -153,8 +153,8 @@ const Contact = () => {
     <section id="contact" className="py-20 sm:py-28 relative overflow-hidden transition-colors duration-300">
       {/* Background Elements */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-        <div className="gradient-blob gradient-blob-b bg-gradient-to-r from-cyan-500/10 via-purple-500/10 to-transparent" />
-        <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-cyan-500/5 dark:bg-cyan-500/10 rounded-full blur-3xl" />
+        <div className="gradient-blob gradient-blob-b bg-gradient-to-r from-champagne/10 via-aqua/10 to-transparent" />
+        <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-neutral-500/5 dark:bg-neutral-500/10 rounded-full blur-3xl" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -210,14 +210,14 @@ const Contact = () => {
                     transition={{ duration: 0.4, delay: index * 0.08 }}
                     className="studio-card p-4 sm:p-5 flex items-center group hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 mr-4 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-slate-950 transition-colors flex-shrink-0">
+                    <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 mr-4 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-cream dark:group-hover:bg-cream dark:group-hover:text-slate-950 transition-colors flex-shrink-0">
                       {info.icon}
                     </div>
                     <div>
                       <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider font-mono">
                         {info.title}
                       </h4>
-                      <p className="text-sm font-medium text-foreground group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                      <p className="text-sm font-medium text-foreground group-hover:text-neutral-700 dark:group-hover:text-neutral-400 transition-colors">
                         {info.value}
                       </p>
                     </div>
@@ -235,7 +235,7 @@ const Contact = () => {
               className="studio-card p-5 sm:p-6"
             >
               <div className="flex items-center mb-3">
-                <Clock className="w-5 h-5 text-emerald-500 mr-2.5" />
+                <Clock className="w-5 h-5 text-muted-foreground mr-2.5" />
                 <h4 className="font-semibold text-foreground text-sm">
                   Availability Status
                 </h4>
@@ -267,7 +267,7 @@ const Contact = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 role="alert"
-                className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-500 dark:text-red-400 flex items-center gap-3"
+                className="mb-6 p-4 bg-peach/25 border border-peach/70 rounded-xl text-neutral-800 dark:bg-peach/10 dark:border-peach/30 dark:text-peach flex items-center gap-3"
               >
                 <XCircle className="w-5 h-5 flex-shrink-0" />
                 <div>
@@ -280,7 +280,7 @@ const Contact = () => {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mb-6 p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-emerald-600 dark:text-emerald-400 flex items-center gap-3"
+                className="mb-6 p-4 bg-neutral-500/10 border border-neutral-500/30 rounded-xl text-neutral-700 dark:text-neutral-400 flex items-center gap-3"
               >
                 <CheckCircle className="w-5 h-5 flex-shrink-0" />
                 <div>
@@ -294,7 +294,7 @@ const Contact = () => {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-500 dark:text-red-400 flex items-center gap-3"
+                className="mb-6 p-4 bg-peach/25 border border-peach/70 rounded-xl text-neutral-800 dark:bg-peach/10 dark:border-peach/30 dark:text-peach flex items-center gap-3"
               >
                 <XCircle className="w-5 h-5 flex-shrink-0" />
                 <div>
@@ -317,7 +317,7 @@ const Contact = () => {
                     onChange={handleInputChange}
                     required
                     maxLength={100}
-                    className="glass-input w-full px-4 py-3 rounded-xl text-sm text-foreground placeholder:text-muted-foreground/60 transition-all duration-200"
+                    className="glass-input w-full px-4 py-3 rounded-xl text-sm text-foreground placeholder:text-muted-foreground/85 transition-all duration-200"
                     placeholder="Your name"
                   />
                 </div>
@@ -332,7 +332,7 @@ const Contact = () => {
                     onChange={handleInputChange}
                     required
                     maxLength={254}
-                    className="glass-input w-full px-4 py-3 rounded-xl text-sm text-foreground placeholder:text-muted-foreground/60 transition-all duration-200"
+                    className="glass-input w-full px-4 py-3 rounded-xl text-sm text-foreground placeholder:text-muted-foreground/85 transition-all duration-200"
                     placeholder="email@example.com"
                   />
                 </div>
@@ -349,7 +349,7 @@ const Contact = () => {
                     value={formData.company}
                     onChange={handleInputChange}
                     maxLength={100}
-                    className="glass-input w-full px-4 py-3 rounded-xl text-sm text-foreground placeholder:text-muted-foreground/60 transition-all duration-200"
+                    className="glass-input w-full px-4 py-3 rounded-xl text-sm text-foreground placeholder:text-muted-foreground/85 transition-all duration-200"
                     placeholder="Company or venture"
                   />
                 </div>
@@ -367,7 +367,7 @@ const Contact = () => {
                       <option
                         key={type.value}
                         value={type.value}
-                        className={theme === 'dark' ? "bg-slate-900 text-white" : "bg-white text-slate-900"}
+                        className={theme === 'dark' ? "bg-slate-900 text-cream" : "bg-cream text-slate-900"}
                       >
                         {type.label}
                       </option>
@@ -387,7 +387,7 @@ const Contact = () => {
                   onChange={handleInputChange}
                   required
                   maxLength={200}
-                  className="glass-input w-full px-4 py-3 rounded-xl text-sm text-foreground placeholder:text-muted-foreground/60 transition-all duration-200"
+                  className="glass-input w-full px-4 py-3 rounded-xl text-sm text-foreground placeholder:text-muted-foreground/85 transition-all duration-200"
                   placeholder="Brief description of your project"
                 />
               </div>
@@ -403,7 +403,7 @@ const Contact = () => {
                   required
                   rows={5}
                   maxLength={5000}
-                  className="glass-input w-full px-4 py-3 rounded-xl text-sm text-foreground placeholder:text-muted-foreground/60 transition-all duration-200 resize-none"
+                  className="glass-input w-full px-4 py-3 rounded-xl text-sm text-foreground placeholder:text-muted-foreground/85 transition-all duration-200 resize-none"
                   placeholder="Tell me about your project, goals, timeline, and requirements..."
                 />
               </div>
@@ -435,7 +435,7 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={isSubmitting || !isConfigured}
-                className="w-full py-3.5 px-6 rounded-xl font-semibold text-sm bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 transition-all duration-200 shadow-md flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="w-full py-3.5 px-6 rounded-xl font-semibold text-sm bg-brand text-card dark:text-background hover:bg-leaf transition-all duration-200 shadow-md flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isSubmitting ? (
                   <>

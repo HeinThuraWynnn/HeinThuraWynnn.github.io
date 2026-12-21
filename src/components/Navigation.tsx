@@ -94,53 +94,10 @@ const Navigation = () => {
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? 'backdrop-blur-xl border-b shadow-lg'
-            : 'backdrop-blur-md'
-        } ${
-          theme === 'dark'
-            ? scrolled ? 'border-cyan-500/20 shadow-cyan-500/10' : ''
-            : scrolled ? 'border-gray-200 bg-white/80 shadow-gray-200/50' : 'bg-white/50'
+        className={`fixed inset-x-0 top-0 z-50 backdrop-blur-xl bg-background/95 border-b transition-colors ${
+          scrolled ? 'border-taupe/50' : 'border-taupe/25'
         }`}
-        style={{
-          background: theme === 'dark'
-            ? scrolled
-              ? 'linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(6,182,212,0.1) 50%, rgba(168,85,247,0.1) 100%)'
-              : 'linear-gradient(135deg, rgba(0,0,0,0.4) 0%, rgba(6,182,212,0.05) 50%, rgba(168,85,247,0.05) 100%)'
-            : undefined // Let Tailwind handle light mode background
-        }}
       >
-        {/* Morphing Background Elements - Dark Mode Only */}
-        {theme === 'dark' && (
-          <div className="absolute inset-0 overflow-hidden">
-            <motion.div
-              className="absolute -top-10 -left-10 w-32 h-32 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 rounded-full blur-xl"
-              animate={{
-                scale: [1, 1.2, 1],
-                rotate: [0, 180, 360],
-              }}
-              transition={{
-                duration: 8,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-            <motion.div
-              className="absolute -top-5 right-20 w-24 h-24 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-full blur-xl"
-              animate={{
-                scale: [1.2, 1, 1.2],
-                rotate: [360, 180, 0],
-              }}
-              transition={{
-                duration: 6,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-          </div>
-        )}
-
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
@@ -149,48 +106,10 @@ const Navigation = () => {
               className="flex items-center space-x-3 group cursor-pointer"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
-              <motion.div
-                className="relative w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center"
-                whileHover={{ rotate: 360 }}
-                transition={{ duration: 0.8 }}
-                style={{
-                  background: 'linear-gradient(135deg, #06b6d4 0%, #8b5cf6 50%, #ec4899 100%)',
-                  boxShadow: '0 0 20px rgba(6,182,212,0.3)',
-                }}
-              >
-                <div className="absolute inset-0 bg-black/20 backdrop-blur-sm" />
-                <img
-                  src="/w-logo.svg"
-                  alt="Wynn Solutions Myanmar Logo"
-                  className="w-7 h-7 relative z-10 filter brightness-0 invert"
-                />
-
-                {/* Floating particles around logo */}
-                {[...Array(6)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute w-1 h-1 bg-cyan-400 rounded-full"
-                    style={{
-                      left: '50%',
-                      top: '50%',
-                    }}
-                    animate={{
-                      x: Math.cos((i * 60) * Math.PI / 180) * 25,
-                      y: Math.sin((i * 60) * Math.PI / 180) * 25,
-                      opacity: [0, 1, 0],
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      delay: i * 0.2,
-                    }}
-                  />
-                ))}
-              </motion.div>
-
+              <img src="/w-logo.svg" alt="" className="w-11 rounded-lg bg-neutral-950 p-1.5 dark:bg-transparent" />
               <div className="flex flex-col">
                 <motion.span
-                  className="text-lg font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent"
+                  className="text-lg font-bold text-foreground"
                   animate={{
                     backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
                   }}
@@ -223,20 +142,20 @@ const Navigation = () => {
                         aria-current={isActive ? 'page' : undefined}
                         className={`relative inline-flex items-center justify-center h-9 px-3.5 rounded-xl text-sm font-medium transition-all duration-300 group overflow-hidden ${
                           isActive
-                            ? 'text-cyan-600 dark:text-cyan-300 bg-cyan-500/10 dark:bg-cyan-950/60 border border-cyan-500/30'
+                            ? 'text-brand bg-card border border-brand/30'
                             : 'text-muted-foreground hover:text-foreground border border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/60'
                         }`}
                       >
                         <span className="relative z-10 block h-[18px] overflow-hidden">
                           <span className="flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[18px]">
                             <span className="h-[18px] flex items-center">{item.name}</span>
-                            <span className="h-[18px] flex items-center text-cyan-500 dark:text-cyan-300 font-semibold">{item.name}</span>
+                            <span className="h-[18px] flex items-center font-semibold">{item.name}</span>
                           </span>
                         </span>
 
                         {/* Active indicator */}
                         {isActive && (
-                          <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-cyan-500 shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
+                          <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-leaf" />
                         )}
                       </Link>
                     ) : (
@@ -245,20 +164,20 @@ const Navigation = () => {
                         aria-current={isActive ? 'location' : undefined}
                         className={`relative inline-flex items-center justify-center h-9 px-3.5 rounded-xl text-sm font-medium transition-all duration-300 group overflow-hidden cursor-pointer ${
                           isActive
-                            ? 'text-cyan-600 dark:text-cyan-300 bg-cyan-500/10 dark:bg-cyan-950/60 border border-cyan-500/30'
+                            ? 'text-brand bg-card border border-brand/30'
                             : 'text-muted-foreground hover:text-foreground border border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/60'
                         }`}
                       >
                         <span className="relative z-10 block h-[18px] overflow-hidden">
                           <span className="flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[18px]">
                             <span className="h-[18px] flex items-center">{item.name}</span>
-                            <span className="h-[18px] flex items-center text-cyan-500 dark:text-cyan-300 font-semibold">{item.name}</span>
+                            <span className="h-[18px] flex items-center font-semibold">{item.name}</span>
                           </span>
                         </span>
 
                         {/* Active indicator */}
                         {isActive && (
-                          <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-cyan-500 shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
+                          <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-leaf" />
                         )}
                       </button>
                     )}
@@ -274,7 +193,7 @@ const Navigation = () => {
                 className="ml-3 p-2 rounded-xl text-muted-foreground hover:text-foreground relative overflow-hidden group transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-800 cursor-pointer"
                 aria-label="Toggle Theme"
               >
-                {theme === 'dark' ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-slate-700" />}
+                {theme === 'dark' ? <Sun className="w-5 h-5 text-neutral-400" /> : <Moon className="w-5 h-5 text-slate-700" />}
               </motion.button>
             </div>
 
@@ -288,7 +207,7 @@ const Navigation = () => {
                 aria-label="Toggle Theme"
                 className="p-2 rounded-xl text-muted-foreground hover:text-foreground transition-colors duration-300 cursor-pointer"
               >
-                {theme === 'dark' ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-slate-700" />}
+                {theme === 'dark' ? <Sun className="w-5 h-5 text-neutral-400" /> : <Moon className="w-5 h-5 text-slate-700" />}
               </motion.button>
 
               <motion.button
@@ -337,10 +256,10 @@ const Navigation = () => {
               className="lg:hidden border-t"
               style={{
                 background: theme === 'dark'
-                  ? 'linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(6,182,212,0.1) 50%, rgba(168,85,247,0.1) 100%)'
-                  : 'rgba(255,255,255,0.95)',
+                  ? 'linear-gradient(135deg, rgba(16, 16, 16,0.9) 0%, rgba(216,185,149,0.1) 50%, rgba(216,185,149,0.1) 100%)'
+                  : 'rgba(255, 248, 231,0.95)',
                 backdropFilter: 'blur(20px)',
-                borderColor: theme === 'dark' ? 'rgba(6,182,212,0.2)' : 'rgba(0,0,0,0.05)'
+                borderColor: theme === 'dark' ? 'rgba(216,185,149,0.2)' : 'rgba(16, 16, 16,0.05)'
               }}
             >
               <div className="px-4 py-6 space-y-3">
@@ -361,18 +280,18 @@ const Navigation = () => {
                           onClick={() => setIsOpen(false)}
                           className={`block px-4 py-3 rounded-xl text-base font-medium transition-all duration-300 ${
                             isActive
-                              ? 'text-cyan-500 dark:text-cyan-300'
+                              ? 'text-muted-foreground dark:text-neutral-300'
                               : 'text-muted-foreground hover:text-foreground'
                           }`}
                           style={{
                             background: isActive
                               ? theme === 'dark'
-                                ? 'linear-gradient(135deg, rgba(6,182,212,0.2) 0%, rgba(168,85,247,0.2) 100%)'
-                                : 'rgba(6,182,212,0.1)'
+                                ? 'linear-gradient(135deg, rgba(216,185,149,0.2) 0%, rgba(216,185,149,0.2) 100%)'
+                                : 'rgba(216,185,149,0.1)'
                               : 'transparent',
                             backdropFilter: isActive ? 'blur(10px)' : 'none',
                             border: isActive
-                              ? theme === 'dark' ? '1px solid rgba(6,182,212,0.3)' : '1px solid rgba(6,182,212,0.2)'
+                              ? theme === 'dark' ? '1px solid rgba(216,185,149,0.3)' : '1px solid rgba(216,185,149,0.2)'
                               : '1px solid transparent',
                           }}
                         >
@@ -384,7 +303,7 @@ const Navigation = () => {
                           aria-current={isActive ? 'location' : undefined}
                           className={`block w-full text-left px-4 py-3 rounded-xl text-base font-medium transition-all duration-300 border ${
                             isActive
-                              ? 'text-cyan-500 dark:text-cyan-300 bg-cyan-500/10 border-cyan-500/30'
+                              ? 'text-muted-foreground dark:text-neutral-300 bg-neutral-500/10 border-neutral-500/30'
                               : 'text-muted-foreground hover:text-foreground border-transparent'
                           }`}
                         >

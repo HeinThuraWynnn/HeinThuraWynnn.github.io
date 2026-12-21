@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { wynnSolutionsExperience } from '../content/wynnSolutionsExperience';
 import SEO from './SEO';
 import {
   Mail,
@@ -47,7 +49,7 @@ const AboutThomazPage = () => {
               }}></div>
             </div>
           ) : (
-            <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-gray-100 opacity-80" />
+            <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-cream to-gray-100 opacity-80" />
           )}
         </div>
 
@@ -56,13 +58,13 @@ const AboutThomazPage = () => {
           <div
             className="gradient-blob gradient-blob-a w-[500px] h-[500px] -top-32 -left-32 opacity-25 dark:opacity-20"
             style={{
-              background: 'radial-gradient(circle, rgba(56,189,248,0.4) 0%, rgba(168,85,247,0.2) 60%, transparent 80%)',
+              background: 'radial-gradient(circle, rgba(127,166,196,0.4) 0%, rgba(127,166,196,0.2) 60%, transparent 80%)',
             }}
           />
           <div
             className="gradient-blob gradient-blob-b w-[550px] h-[550px] -bottom-36 -right-24 opacity-25 dark:opacity-20"
             style={{
-              background: 'radial-gradient(circle, rgba(168,85,247,0.35) 0%, rgba(236,72,153,0.2) 60%, transparent 80%)',
+              background: 'radial-gradient(circle, rgba(127,166,196,0.35) 0%, rgba(127,166,196,0.2) 60%, transparent 80%)',
             }}
           />
         </div>
@@ -75,13 +77,13 @@ const AboutThomazPage = () => {
                 key={i}
                 animate={{
                   backgroundImage: [
-                    "linear-gradient(45deg, #22d3ee, #a855f7)",
-                    "linear-gradient(225deg, #a855f7, #22d3ee)",
-                    "linear-gradient(45deg, #22d3ee, #a855f7)"
+                    "linear-gradient(45deg, #007EBC, #B9DBEF)",
+                    "linear-gradient(225deg, #B9DBEF, #007EBC)",
+                    "linear-gradient(45deg, #007EBC, #B9DBEF)"
                   ]
                 }}
                 transition={{ duration: 3, repeat: Infinity }}
-                className="absolute w-20 h-20 bg-gradient-to-r from-cyan-400/20 to-purple-500/20 rounded-full blur-xl"
+                className="absolute w-20 h-20 bg-gradient-to-r from-champagne/20 to-mist/20 rounded-full blur-xl"
                 style={{
                   right: `${10 + i * 15}%`,
                   top: `${10 + i * 10}%`,
@@ -106,55 +108,13 @@ const AboutThomazPage = () => {
               className="relative mx-auto w-32 h-32 md:w-40 md:h-40 rounded-full"
               style={{ clipPath: theme === 'dark' ? 'none' : 'circle(50%)' }}
             >
-              <div className="w-full h-full rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 p-1 [clip-path:circle(50%)]">
+              <div className="w-full h-full rounded-full bg-neutral-700 p-1 [clip-path:circle(50%)]">
                 <img
                   src="/thomaz.jpeg"
                   alt="Hein Thura Wynn (Thomaz)"
                   className="block w-full h-full object-cover rounded-full"
                 />
               </div>
-
-              {/* Dark Mode Glow Effects */}
-              {theme === 'dark' && (
-                <>
-                  <motion.div
-                    className="absolute -inset-4 rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 opacity-20 blur-lg"
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-                  />
-                  <motion.div
-                    className="absolute -inset-6 rounded-full bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 opacity-10 blur-2xl"
-                    animate={{
-                      scale: [1, 1.2, 1],
-                      opacity: [0.1, 0.2, 0.1]
-                    }}
-                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  />
-                  {/* Floating particles around image */}
-                  {[...Array(6)].map((_, i) => (
-                    <motion.div
-                      key={i}
-                      className="absolute w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"
-                      style={{
-                        left: '50%',
-                        top: '50%',
-                      }}
-                      animate={{
-                        x: Math.cos((i * 60) * Math.PI / 180) * 60,
-                        y: Math.sin((i * 60) * Math.PI / 180) * 60,
-                        opacity: [0, 1, 0],
-                        scale: [0.5, 1, 0.5]
-                      }}
-                      transition={{
-                        duration: 3,
-                        repeat: Infinity,
-                        delay: i * 0.5,
-                        ease: "easeInOut"
-                      }}
-                    />
-                  ))}
-                </>
-              )}
             </motion.div>
 
             {/* Name and Title */}
@@ -172,7 +132,7 @@ const AboutThomazPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
-                className="text-xl md:text-2xl lg:text-3xl gradient-text font-semibold"
+                className="text-xl md:text-2xl lg:text-3xl heading-accent font-semibold"
               >
                 Product Owner • Freelance PM & Web Developer (Upwork Rising Talent)
               </motion.div>
@@ -229,8 +189,8 @@ const AboutThomazPage = () => {
                   rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   className={`p-3 rounded-full backdrop-blur-sm border transition-all duration-300 ${
                     theme === 'dark'
-                      ? 'bg-white/10 border-white/20 text-gray-300 hover:text-cyan-400'
-                      : 'bg-white border-gray-200 text-gray-600 hover:text-blue-600 hover:border-blue-200 shadow-sm hover:shadow-md'
+                      ? 'bg-cream/10 border-cream/20 text-gray-300 hover:text-neutral-400'
+                      : 'bg-cream border-gray-200 text-gray-600 hover:text-neutral-700 hover:border-neutral-200 shadow-sm hover:shadow-md'
                   }`}
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
@@ -261,12 +221,12 @@ const AboutThomazPage = () => {
             >
               <span className={`bg-clip-text text-transparent ${
                 theme === 'dark'
-                  ? 'bg-gradient-to-r from-white to-gray-300'
+                  ? 'bg-gradient-to-r from-cream to-gray-300'
                   : 'bg-gradient-to-r from-gray-900 to-gray-600'
               }`}>
                 Technical
               </span>
-              <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent ml-2">
+              <span className="heading-accent ml-2">
                 Skills
               </span>
             </motion.h2>
@@ -277,7 +237,7 @@ const AboutThomazPage = () => {
                {
                 title: "Project Management",
                 icon: Users,
-                color: "from-cyan-400 to-blue-500",
+                color: "from-champagne to-mist",
                 skills: ["Agile, Scrum, Waterfall", "Risk & Resource Management", "Stakeholder Communication", "Vendor & Client Management"]
               },
               {
@@ -286,47 +246,47 @@ const AboutThomazPage = () => {
                   <img
                     src="/w-logo.svg"
                     alt="Wynn Solutions Logo"
-                    className={`w-6 h-6 ${theme === 'dark' ? 'filter brightness-0 invert' : ''}`}
+                    className="w-6 h-6 rounded bg-neutral-950 p-0.5"
                   />
                 ),
-                color: "from-indigo-400 to-purple-500",
+                color: "from-champagne to-mist",
                 skills: ["Agile/Scrum, QA Strategy", "Cross-functional Collaboration",  "Performance Management", "Project & Release Planning","Team Leadership", "Project Management", "Agile Methodologies"]
               },
               {
                 title: "Technical Expertise",
                 icon: Code,
-                color: "from-cyan-400 to-blue-500",
+                color: "from-champagne to-mist",
                 skills: ["Flutter (Provider, MVVM, BLOC)", "Kotlin, Java (MVVM, MVC)", "PHP, Laravel, RESTful APIs", "GraphQL, WordPress, October CMS", "JavaScript, jQuery","Cloud, APIs", "Mobile Solution Delivery", "ERP Systems"]
               },
               {
                 title: "Quality Assurance & CI/CD",
                 icon: Shield,
-                color: "from-purple-400 to-pink-500",
+                color: "from-champagne to-mist",
                 skills: ["QA Governance", "CI/CD Pipelines", "Test Automation", "Quality Strategy"]
 
               },
               {
                 title: "Tools & Platforms",
                 icon: ToolCaseIcon,
-                color: "from-green-400 to-cyan-500",
+                color: "from-champagne to-mist",
                 skills: ["Git, Docker, Postman", "VS Code, Xcode, Android Studio", "CI/CD"]
               },
               {
                 title: "Cloud & Databases",
                 icon: Database,
-                color: "from-orange-400 to-red-500",
+                color: "from-champagne to-mist",
                 skills: ["AWS, DigitalOcean, Huawei Cloud", "Firebase, SQLite, PostgreSQL", "MySQL"]
               },
               {
                 title: "Design & UX",
                 icon: PencilRulerIcon,
-                color: "from-pink-400 to-purple-500",
+                color: "from-champagne to-mist",
                 skills: ["Material Design, Figma", "Adobe Photoshop"]
               },
               {
                 title: "Core Competencies",
                 icon: Brain,
-                color: "from-pink-400 to-purple-500",
+                color: "from-champagne to-mist",
                 skills: ["ERP & Mobile Solution Delivery", "Technical Expertise", "Business-Technical Alignment"]
               }
 
@@ -344,8 +304,8 @@ const AboutThomazPage = () => {
                 }}
                 className={`group relative p-8 rounded-3xl transition-all duration-500 ${
                   theme === 'dark'
-                    ? 'bg-white/5 backdrop-blur-2xl border border-white/10 hover:border-white/20'
-                    : 'bg-white border border-gray-100 shadow-lg hover:shadow-xl'
+                    ? 'bg-cream/5 backdrop-blur-2xl border border-cream/10 hover:border-cream/20'
+                    : 'bg-cream border border-gray-100 shadow-lg hover:shadow-xl'
                 }`}
                 style={{
                   transformStyle: "preserve-3d",
@@ -366,7 +326,7 @@ const AboutThomazPage = () => {
                 <div className="relative z-10">
                   <div className="flex items-center mb-6">
                     <div className={`p-3 rounded-2xl bg-gradient-to-r ${skill.color} mr-4`}>
-                      <skill.icon className="h-6 w-6 text-white" />
+                      <skill.icon className="h-6 w-6 text-neutral-900" />
                     </div>
                     <h3 className="text-xl font-bold text-foreground transition-colors">
                       {skill.title}
@@ -381,7 +341,7 @@ const AboutThomazPage = () => {
                         transition={{ delay: index * 0.1 + skillIndex * 0.05 }}
                         className="flex items-center text-foreground transition-colors"
                       >
-                        <div className="w-2 h-2 rounded-full bg-gradient-to-r from-cyan-400 to-purple-400 mr-3 flex-shrink-0" />
+                        <div className="w-2 h-2 rounded-full bg-neutral-700 mr-3 flex-shrink-0" />
                         <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">{item}</span>
                       </motion.div>
                     ))}
@@ -406,12 +366,12 @@ const AboutThomazPage = () => {
             <h2 className="text-5xl md:text-6xl font-bold mb-6">
               <span className={`bg-clip-text text-transparent ${
                 theme === 'dark'
-                  ? 'bg-gradient-to-r from-white to-gray-300'
+                  ? 'bg-gradient-to-r from-cream to-gray-300'
                   : 'bg-gradient-to-r from-gray-900 to-gray-600'
               }`}>
                 Professional
               </span>
-              <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent ml-2">
+              <span className="heading-accent ml-2">
                 Training
               </span>
             </h2>
@@ -511,8 +471,8 @@ const AboutThomazPage = () => {
                 }}
                 className={`group fluently-card ${index % 2 === 0 ? 'bento-tilt-1' : 'bento-tilt-2'} relative p-6 rounded-3xl transition-all duration-500 flex flex-col justify-between h-full ${
                   theme === 'dark'
-                    ? 'bg-white/5 backdrop-blur-2xl border border-white/10 hover:border-cyan-400/50'
-                    : 'bg-white border border-gray-100 shadow-lg hover:shadow-xl hover:border-cyan-400/30'
+                    ? 'bg-cream/5 backdrop-blur-2xl border border-cream/10 hover:border-neutral-400/50'
+                    : 'bg-cream border border-gray-100 shadow-lg hover:shadow-xl hover:border-neutral-400/30'
                 }`}
                 style={{
                   transformStyle: "preserve-3d",
@@ -520,12 +480,12 @@ const AboutThomazPage = () => {
                 }}
               >
                 <motion.div
-                  className="absolute inset-0 rounded-3xl bg-gradient-to-br from-cyan-400/10 to-purple-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                  className="absolute inset-0 rounded-3xl bg-gradient-to-br from-champagne/10 to-mist/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                   animate={{
                     background: [
-                      "linear-gradient(45deg, rgba(34, 211, 238, 0.1), rgba(168, 85, 247, 0.1))",
-                      "linear-gradient(225deg, rgba(168, 85, 247, 0.1), rgba(34, 211, 238, 0.1))",
-                      "linear-gradient(45deg, rgba(34, 211, 238, 0.1), rgba(168, 85, 247, 0.1))"
+                      "linear-gradient(45deg, rgba(127,166,196, 0.1), rgba(127,166,196, 0.1))",
+                      "linear-gradient(225deg, rgba(127,166,196, 0.1), rgba(127,166,196, 0.1))",
+                      "linear-gradient(45deg, rgba(127,166,196, 0.1), rgba(127,166,196, 0.1))"
                     ]
                   }}
                   transition={{ duration: 3, repeat: Infinity }}
@@ -533,22 +493,22 @@ const AboutThomazPage = () => {
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="p-3 rounded-2xl bg-gradient-to-r from-cyan-400 to-purple-500 flex-shrink-0 group-hover:scale-110 transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]">
-                      <BookOpen className="h-5 w-5 text-white" />
+                    <div className="p-3 rounded-2xl bg-neutral-700 flex-shrink-0 group-hover:scale-110 transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]">
+                      <BookOpen className="h-5 w-5 text-cream" />
                     </div>
                     {training.badge && (
-                      <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-cyan-400/10 text-cyan-600 dark:text-cyan-400 border border-cyan-400/20 font-medium">
+                      <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-neutral-400/10 text-neutral-700 dark:text-neutral-400 border border-neutral-400/20 font-medium">
                         {training.badge}
                       </span>
                     )}
                   </div>
 
-                  <h3 className="text-lg font-bold text-foreground transition-colors leading-snug group-hover:text-cyan-500 dark:group-hover:text-cyan-300">
+                  <h3 className="text-lg font-bold text-foreground transition-colors leading-snug group-hover:text-muted-foreground dark:group-hover:text-neutral-300">
                     {training.title}
                   </h3>
 
                   {training.issuer && (
-                    <p className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 mt-1.5">
+                    <p className="text-xs font-semibold text-neutral-700 dark:text-neutral-400 mt-1.5">
                       {training.issuer}
                     </p>
                   )}
@@ -561,25 +521,25 @@ const AboutThomazPage = () => {
                 </div>
 
                 {training.verifyUrl && (
-                  <div className="relative z-10 mt-5 pt-3 border-t border-slate-200/60 dark:border-white/10 flex items-center justify-between">
+                  <div className="relative z-10 mt-5 pt-3 border-t border-slate-200/60 dark:border-cream/10 flex items-center justify-between">
                     <a
                       href={training.verifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/link inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:text-cyan-500 transition-colors"
+                      className="group/link inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-700 dark:text-neutral-400 hover:text-muted-foreground transition-colors"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <span className="h-[16px] overflow-hidden inline-flex flex-col">
                         <span className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:-translate-y-full">
                           Verify Credential
                         </span>
-                        <span className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:-translate-y-full text-cyan-400 font-bold">
+                        <span className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:-translate-y-full text-neutral-400 font-bold">
                           Verify Credential
                         </span>
                       </span>
                       <ExternalLink className="w-3.5 h-3.5 transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                     </a>
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-neutral-500/10 text-neutral-700 dark:text-neutral-400 border border-neutral-500/20">
                       Verified
                     </span>
                   </div>
@@ -603,12 +563,12 @@ const AboutThomazPage = () => {
             <h2 className="text-5xl md:text-6xl font-bold mb-6">
               <span className={`bg-clip-text text-transparent ${
                 theme === 'dark'
-                  ? 'bg-gradient-to-r from-white to-gray-300'
+                  ? 'bg-gradient-to-r from-cream to-gray-300'
                   : 'bg-gradient-to-r from-gray-900 to-gray-600'
               }`}>
                 Work
               </span>
-              <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent ml-2">
+              <span className="heading-accent ml-2">
                 Experience
               </span>
             </h2>
@@ -616,15 +576,15 @@ const AboutThomazPage = () => {
 
           <div className="relative">
             {/* Timeline Line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-cyan-400 via-purple-500 to-pink-500 rounded-full opacity-30" />
+            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-champagne via-aqua to-mist rounded-full opacity-30" />
 
             <div className="space-y-16">
               {[
                 {
-                  title: "Product Owner (PO)",
-                  company: "GuanOra & Save the Date",
-                  period: "June 2026 - Present",
-                  description: "Leading end-to-end product vision, feature backlog, UX architecture, and engineering execution for GuanOra (FutureFit Ventures Business Plan Competition 2026 Innovation Award winner) and Save the Date (bespoke digital invitation studio). Managing user research, feature prioritization, architecture, and deployment.",
+                  ...wynnSolutionsExperience,
+                  title: wynnSolutionsExperience.role,
+                  description: wynnSolutionsExperience.summary,
+                  caseStudy: '/case-studies/w-mac-utilities',
                   side: "left"
                 },
                 {
@@ -688,7 +648,7 @@ const AboutThomazPage = () => {
                 >
                   {/* Timeline Node */}
                   <motion.div
-                    className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 border-4 border-slate-900 z-1"
+                    className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full bg-neutral-700 border-4 border-slate-900 z-1"
                     whileInView={{ scale: [0, 1.2, 1] }}
                     transition={{ duration: 0.5, delay: index * 0.2 + 0.3 }}
                   />
@@ -697,8 +657,8 @@ const AboutThomazPage = () => {
                   <motion.div
                     className={`w-full md:w-5/12 p-6 md:p-8 rounded-3xl transition-all duration-500 group ${job.side === 'left' ? 'md:mr-auto' : 'md:ml-auto'} ${
                     theme === 'dark'
-                      ? 'bg-white/5 backdrop-blur-2xl border border-white/10 hover:border-cyan-400/50'
-                      : 'bg-white border border-gray-100 shadow-lg hover:shadow-xl hover:border-cyan-400/30'
+                      ? 'bg-cream/5 backdrop-blur-2xl border border-cream/10 hover:border-neutral-400/50'
+                      : 'bg-cream border border-gray-100 shadow-lg hover:shadow-xl hover:border-neutral-400/30'
                   }`}
                   whileHover={{
                     scale: 1.02,
@@ -711,12 +671,12 @@ const AboutThomazPage = () => {
                   }}
                 >
                   <motion.div
-                    className="absolute inset-0 rounded-3xl bg-gradient-to-br from-cyan-400/5 to-purple-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    className="absolute inset-0 rounded-3xl bg-gradient-to-br from-champagne/5 to-mist/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                     animate={{
                       background: [
-                        "linear-gradient(45deg, rgba(34, 211, 238, 0.05), rgba(168, 85, 247, 0.05))",
-                        "linear-gradient(225deg, rgba(168, 85, 247, 0.05), rgba(34, 211, 238, 0.05))",
-                        "linear-gradient(45deg, rgba(34, 211, 238, 0.05), rgba(168, 85, 247, 0.05))"
+                        "linear-gradient(45deg, rgba(127,166,196, 0.05), rgba(127,166,196, 0.05))",
+                        "linear-gradient(225deg, rgba(127,166,196, 0.05), rgba(127,166,196, 0.05))",
+                        "linear-gradient(45deg, rgba(127,166,196, 0.05), rgba(127,166,196, 0.05))"
                       ]
                     }}
                     transition={{ duration: 4, repeat: Infinity }}
@@ -729,11 +689,11 @@ const AboutThomazPage = () => {
                           <h3 className="text-xl md:text-2xl font-bold text-foreground transition-colors">
                             {job.title}
                           </h3>
-                          <p className="text-base md:text-lg font-semibold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+                          <p className="text-base md:text-lg font-semibold heading-accent">
                             {job.company}
                           </p>
                         </div>
-                        <div className="text-sm md:text-base text-muted-foreground font-medium bg-white/5 px-3 py-1 rounded-full w-fit">
+                        <div className="text-sm md:text-base text-muted-foreground font-medium bg-cream/5 px-3 py-1 rounded-full w-fit">
                           {job.period}
                         </div>
                       </div>
@@ -741,6 +701,16 @@ const AboutThomazPage = () => {
                     <p className="text-sm md:text-base text-muted-foreground leading-relaxed group-hover:text-foreground transition-colors">
                       {job.description}
                     </p>
+                    {'achievements' in job && job.achievements && (
+                      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+                        {job.achievements.map((achievement) => <li key={achievement}>{achievement}</li>)}
+                      </ul>
+                    )}
+                    {'caseStudy' in job && job.caseStudy && (
+                      <Link to={job.caseStudy} className="mt-4 inline-block text-sm font-semibold text-neutral-700 hover:underline dark:text-neutral-300">
+                        W Mac Utilities case study
+                      </Link>
+                    )}
                   </div>
                 </motion.div>
               </motion.div>
@@ -761,7 +731,7 @@ const AboutThomazPage = () => {
             className="text-center mb-20"
           >
             <h2 className="text-5xl md:text-6xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+              <span className="heading-accent">
                 Education
               </span>
             </h2>
@@ -774,21 +744,21 @@ const AboutThomazPage = () => {
                 field: "Information Technology",
                 school: "Thanlyin Technological University",
                 period: "2017 - 2019",
-                color: "from-cyan-400 to-blue-500"
+                color: "from-champagne to-mist"
               },
               {
                 degree: "Post Graduate Diploma",
                 field: "Web Engineering",
                 school: "University of Information Technology",
                 period: "2015 - 2016",
-                color: "from-purple-400 to-pink-500"
+                color: "from-champagne to-mist"
               },
               {
                 degree: "Bachelor of Technology",
                 field: "Information Technology",
                 school: "Thanlyin Technological University",
                 period: "2011 - 2015",
-                color: "from-green-400 to-cyan-500"
+                color: "from-champagne to-mist"
               }
             ].map((edu, index) => (
               <motion.div
@@ -804,8 +774,8 @@ const AboutThomazPage = () => {
                 }}
                 className={`group relative p-8 rounded-3xl transition-all duration-500 ${
                   theme === 'dark'
-                    ? 'bg-white/5 backdrop-blur-2xl border border-white/10 hover:border-white/20'
-                    : 'bg-white border border-gray-100 shadow-lg hover:shadow-xl'
+                    ? 'bg-cream/5 backdrop-blur-2xl border border-cream/10 hover:border-cream/20'
+                    : 'bg-cream border border-gray-100 shadow-lg hover:shadow-xl'
                 }`}
                 style={{
                   transformStyle: "preserve-3d",
@@ -825,7 +795,7 @@ const AboutThomazPage = () => {
                 <div className="relative z-10">
                   <div className="flex items-center mb-6">
                     <div className={`p-3 rounded-2xl bg-gradient-to-r ${edu.color} mr-4`}>
-                      <GraduationCap className="h-6 w-6 text-white" />
+                      <GraduationCap className="h-6 w-6 text-cream" />
                     </div>
                     <div>
                       <h3 className="text-xl font-bold text-foreground transition-colors">
@@ -834,7 +804,7 @@ const AboutThomazPage = () => {
                       <p className="text-muted-foreground group-hover:text-foreground transition-colors">{edu.field}</p>
                     </div>
                   </div>
-                  <p className={`font-semibold mb-2 bg-gradient-to-r ${edu.color} bg-clip-text text-transparent`}>
+                  <p className={`font-semibold mb-2 heading-accent`}>
                     {edu.school}
                   </p>
                   <p className="text-muted-foreground">{edu.period}</p>
@@ -858,12 +828,12 @@ const AboutThomazPage = () => {
             <h2 className="text-5xl md:text-6xl font-bold mb-6">
               <span className={`bg-clip-text text-transparent ${
                 theme === 'dark'
-                  ? 'bg-gradient-to-r from-white to-gray-300'
+                  ? 'bg-gradient-to-r from-cream to-gray-300'
                   : 'bg-gradient-to-r from-gray-900 to-gray-600'
               }`}>
                 Awards &
               </span>
-              <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent ml-2">
+              <span className="heading-accent ml-2">
                 Honors
               </span>
             </h2>
@@ -878,7 +848,7 @@ const AboutThomazPage = () => {
                 issuer: "Issued by Strategy First International College",
                 badge: "VERIFIED COMPETITION HONOR",
                 year: "2026",
-                color: "from-amber-400 via-orange-500 to-purple-600",
+                color: "from-champagne via-aqua to-mist",
                 featured: true
               },
               {
@@ -887,7 +857,7 @@ const AboutThomazPage = () => {
                 achievement: "Top 6 Finalist",
                 issuer: "Issued by FHI360, USAID & Phandeeyar",
                 year: "2017",
-                color: "from-yellow-400 to-orange-500",
+                color: "from-champagne to-mist",
                 featured: false
               },
               {
@@ -896,7 +866,7 @@ const AboutThomazPage = () => {
                 achievement: "Top Ten Finalist",
                 issuer: "Issued by 2015 Startup Challenge Myanmar",
                 year: "2015",
-                color: "from-purple-400 to-pink-500",
+                color: "from-champagne to-mist",
                 featured: false
               },
               {
@@ -905,7 +875,7 @@ const AboutThomazPage = () => {
                 achievement: "The Best Student Project Award",
                 issuer: "Issued by Technological University (Thanlyin)",
                 year: "2015",
-                color: "from-green-400 to-cyan-500",
+                color: "from-champagne to-mist",
                 featured: false
               }
             ].map((award, index) => (
@@ -923,11 +893,11 @@ const AboutThomazPage = () => {
                 className={`group fluently-card ${index % 2 === 0 ? 'bento-tilt-1' : 'bento-tilt-2'} relative p-8 rounded-3xl transition-all duration-500 flex flex-col justify-between h-full ${
                   award.featured
                     ? theme === 'dark'
-                      ? 'bg-gradient-to-br from-amber-500/10 via-purple-500/5 to-white/5 backdrop-blur-2xl border-2 border-amber-400/50 shadow-2xl shadow-amber-500/10 hover:border-amber-400'
-                      : 'bg-gradient-to-br from-amber-50/90 via-white to-white border-2 border-amber-400/60 shadow-xl shadow-amber-500/10 hover:border-amber-500'
+                      ? 'bg-gradient-to-br from-champagne/10 via-aqua/5 to-cream/5 backdrop-blur-2xl border-2 border-neutral-400/50 shadow-2xl shadow-neutral-500/10 hover:border-neutral-400'
+                      : 'bg-gradient-to-br from-neutral-50/90 via-cream to-cream border-2 border-neutral-400/60 shadow-xl shadow-neutral-500/10 hover:border-neutral-500'
                     : theme === 'dark'
-                      ? 'bg-white/5 backdrop-blur-2xl border border-white/10 hover:border-cyan-400/40'
-                      : 'bg-white border border-gray-100 shadow-lg hover:shadow-xl hover:border-cyan-400/30'
+                      ? 'bg-cream/5 backdrop-blur-2xl border border-cream/10 hover:border-neutral-400/40'
+                      : 'bg-cream border border-gray-100 shadow-lg hover:shadow-xl hover:border-neutral-400/30'
                 }`}
                 style={{
                   transformStyle: "preserve-3d",
@@ -948,7 +918,7 @@ const AboutThomazPage = () => {
                     <div className="flex items-center justify-between gap-3 mb-5">
                       <div className="flex items-center gap-2 flex-wrap">
                         {award.badge && (
-                          <span className="px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30">
+                          <span className="px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider bg-neutral-500/15 text-neutral-700 dark:text-neutral-300 border border-neutral-500/30">
                             ★ {award.badge}
                           </span>
                         )}
@@ -957,12 +927,12 @@ const AboutThomazPage = () => {
                         </span>
                       </div>
                       <div className={`p-3 rounded-2xl bg-gradient-to-r ${award.color} flex-shrink-0 shadow-md`}>
-                        <Award className="h-6 w-6 text-white" />
+                        <Award className="h-6 w-6 text-cream" />
                       </div>
                     </div>
 
                     {/* Achievement Title */}
-                    <h4 className={`text-xl sm:text-2xl font-extrabold mb-2 bg-gradient-to-r ${award.color} bg-clip-text text-transparent leading-tight`}>
+                    <h4 className={`text-xl sm:text-2xl font-extrabold mb-2 heading-accent leading-tight`}>
                       {award.achievement}
                     </h4>
 
@@ -973,14 +943,14 @@ const AboutThomazPage = () => {
 
                     {/* Subtitle / Project */}
                     {award.subtitle && (
-                      <p className="text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-3">
+                      <p className="text-sm font-medium text-neutral-700 dark:text-neutral-400 mb-3">
                         {award.subtitle}
                       </p>
                     )}
                   </div>
 
                   {/* Issuer Footer */}
-                  <div className="mt-6 pt-4 border-t border-slate-200/60 dark:border-white/10 flex items-center justify-between text-xs text-muted-foreground font-medium">
+                  <div className="mt-6 pt-4 border-t border-slate-200/60 dark:border-cream/10 flex items-center justify-between text-xs text-muted-foreground font-medium">
                     <span>{award.issuer}</span>
                   </div>
                 </div>
@@ -1001,7 +971,7 @@ const AboutThomazPage = () => {
             className="text-center mb-20"
           >
             <h2 className="text-5xl md:text-6xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+              <span className="heading-accent">
                 References
               </span>
             </h2>
@@ -1013,21 +983,21 @@ const AboutThomazPage = () => {
                 name: "U Paing Thu Chit",
                 company: "Future Hub Myanmar",
                 position: "Managing Director",
-                color: "from-cyan-400 to-blue-500"
+                color: "from-champagne to-mist"
               },
               {
                 name: "U Htet Aung",
                 company: "Pro1 Global Home Center Myanmar",
                 position: "Head of IT dept",
                 email: "developho@gmail.com",
-                color: "from-purple-400 to-pink-500"
+                color: "from-champagne to-mist"
               },
               {
                 name: "Daw Yadana Win",
                 company: "TY Solutions Co., Ltd",
                 position: "Managing Director",
                 email: "yadanawin1@gmail.com",
-                color: "from-green-400 to-cyan-500"
+                color: "from-champagne to-mist"
               }
             ].map((ref, index) => (
               <motion.div
@@ -1043,8 +1013,8 @@ const AboutThomazPage = () => {
                 }}
                 className={`group relative p-8 rounded-3xl transition-all duration-500 ${
                   theme === 'dark'
-                    ? 'bg-white/5 backdrop-blur-2xl border border-white/10 hover:border-white/20'
-                    : 'bg-white border border-gray-100 shadow-lg hover:shadow-xl'
+                    ? 'bg-cream/5 backdrop-blur-2xl border border-cream/10 hover:border-cream/20'
+                    : 'bg-cream border border-gray-100 shadow-lg hover:shadow-xl'
                 }`}
                 style={{
                   transformStyle: "preserve-3d",
@@ -1065,10 +1035,10 @@ const AboutThomazPage = () => {
                   <h3 className="text-xl font-bold text-foreground mb-2">
                     {ref.name}
                   </h3>
-                  <p className={`font-semibold mb-2 bg-gradient-to-r ${ref.color} bg-clip-text text-transparent`}>
+                  <p className={`font-semibold mb-2 heading-accent`}>
                     {ref.company}
                   </p>
-                  <p className={`font-semibold mb-4 bg-gradient-to-r ${ref.color} bg-clip-text text-transparent`}>
+                  <p className={`font-semibold mb-4 heading-accent`}>
                     {ref.position}
                   </p>
 

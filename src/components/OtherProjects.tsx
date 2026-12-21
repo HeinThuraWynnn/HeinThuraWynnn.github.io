@@ -134,14 +134,14 @@ const OtherProjects: React.FC = () => {
               <div className="space-y-4">
                 {/* Card Top Meta */}
                 <div className="flex items-start justify-between gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center flex-shrink-0 group-hover:bg-slate-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-slate-950 transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center flex-shrink-0 group-hover:bg-slate-900 group-hover:text-cream dark:group-hover:bg-cream dark:group-hover:text-slate-950 transition-colors">
                     <proj.icon className="w-5 h-5" />
                   </div>
                   <div className="flex items-center gap-2">
                     {proj.status && (
                       <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-medium ${
                         proj.status.includes('Active')
-                          ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
+                          ? 'bg-neutral-500/10 text-neutral-700 dark:text-neutral-400 border border-neutral-500/20'
                           : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                       }`}>
                         {proj.status}
@@ -155,7 +155,7 @@ const OtherProjects: React.FC = () => {
 
                 {/* Title & Organization */}
                 <div>
-                  <h3 className="text-lg font-bold text-foreground leading-snug group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                  <h3 className="text-lg font-bold text-foreground leading-snug group-hover:text-neutral-700 dark:group-hover:text-neutral-400 transition-colors">
                     {proj.link ? (
                       <a
                         href={proj.link}
